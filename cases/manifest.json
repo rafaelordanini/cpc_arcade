@@ -1,6 +1,6 @@
 {
   "versao": "2.0.0",
-  "totalCasos": 37,
+  "totalCasos": 57,
   "areas": [
     {
       "id": "direito_consumidor",
@@ -92,7 +92,17 @@
       "icone": "👷",
       "cor": "#795548",
       "casos": [
-        "direito_trabalho/trabalho_001.json"
+        "direito_trabalho/trabalho_001.json",
+        "direito_trabalho/trabalho_002.json",
+        "direito_trabalho/trabalho_003.json",
+        "direito_trabalho/trabalho_004.json",
+        "direito_trabalho/trabalho_005.json",
+        "direito_trabalho/trabalho_006.json",
+        "direito_trabalho/trabalho_007.json",
+        "direito_trabalho/trabalho_008.json",
+        "direito_trabalho/trabalho_009.json",
+        "direito_trabalho/trabalho_010.json",
+        "direito_trabalho/trabalho_011.json"
       ]
     },
     {

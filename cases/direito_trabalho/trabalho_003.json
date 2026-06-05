@@ -1,0 +1,82 @@
+{
+  "titulo": "Assédio Moral — Humilhação Sistemática",
+  "icone": "😰",
+  "area": "Direito do Trabalho · Dano Moral",
+  "requerente": "Beatriz Costa (Vendedora Sênior)",
+  "requerido": "Rede Comercial Suprema S.A.",
+  "introducao": "Beatriz trabalha como vendedora na Rede Comercial Suprema há 4 anos. Seu gerente, João Farias, passou a humilhá-la publicamente nas reuniões diárias de vendas quando ela não batia as metas, chamando-a de 'incompetente' e 'lenta' na frente dos colegas. As ameaças de demissão eram diárias. Beatriz desenvolveu síndrome de ansiedade (CID F41), foi afastada pelo INSS e depois dispensada ao retornar. Você é o advogado de Beatriz.",
+  "fases": [
+    {
+      "fase": 1,
+      "label": "Caracterização do Assédio",
+      "icone": "🔍",
+      "narrativa": "A empresa alega que as cobranças de João Farias são simples exercício regular do poder diretivo do empregador. A defesa afirma que críticas de desempenho, mesmo que ríspidas, não configuram assédio moral — e que pressão por resultados é inerente ao trabalho comercial.",
+      "pergunta": "A conduta reiterada do gerente (humilhações públicas, xingamentos e ameaças diárias) configura assédio moral?",
+      "opcoes": [
+        "Sim. Condutas hostis, humilhantes e sistemáticas que ofendam a dignidade do trabalhador ultrapassam o poder diretivo e configuram assédio moral.",
+        "Não. O poder diretivo do empregador permite cobranças rigorosas por desempenho sem qualquer limitação legal.",
+        "Apenas se houver laudo pericial confirmando dano psicológico com registro em prontuário médico hospitalar.",
+        "Somente se o gerente tiver intenção dolosa comprovada de prejudicar Beatriz, o que exige prova direta difícil de obter."
+      ],
+      "correta": 0,
+      "fundamento": "O assédio moral caracteriza-se pela prática reiterada de atos hostis, vexatórios e degradantes que ofendem a dignidade do trabalhador. A exposição pública sistemática a humilhações e ameaças excede o poder diretivo legítimo. O TST e o STJ consolidaram que a intenção específica não é requisito — basta a conduta sistemática causadora de dano à dignidade. A CF/88 (art. 1º, III) tutela a dignidade da pessoa humana, e o art. 5º, X garante indenização por dano moral.",
+      "referencias": [
+        "Art. 1º, III da CF/88",
+        "Art. 5º, X da CF/88",
+        "Art. 223-A da CLT",
+        "Súmula 37 do STJ"
+      ],
+      "ponte": "Configurado o assédio moral, precisamos analisar a responsabilidade civil da empresa pelo ato do gerente."
+    },
+    {
+      "fase": 2,
+      "label": "Responsabilidade da Empresa",
+      "icone": "🏢",
+      "narrativa": "A Rede Comercial Suprema alega que João Farias agiu em nome próprio e que a empresa desconhecia as condutas. Apresenta como prova um Código de Ética interno que veda expressamente o assédio e treinamentos anuais de liderança.",
+      "speaker": {
+        "name": "ADV. DA EMPRESA",
+        "icon": "🏦",
+        "color": "#FF8800",
+        "text": "A empresa tem Código de Ética exemplar! O gerente agiu por conta própria. Não podemos ser responsabilizados por conduta pessoal de um subordinado!"
+      },
+      "pergunta": "A Rede Comercial Suprema pode ser responsabilizada pelo assédio praticado pelo seu gerente?",
+      "opcoes": [
+        "Sim. O empregador responde pelos atos de seus prepostos no exercício das funções, independentemente de ter conhecimento prévio da conduta.",
+        "Não. Se a empresa possui Código de Ética e não sabia do assédio, fica isenta de responsabilidade civil.",
+        "Somente se a empresa for notificada por escrito e mantiver o gerente no cargo após o conhecimento dos fatos.",
+        "Não. A responsabilidade é exclusivamente pessoal do gerente que praticou os atos de assédio."
+      ],
+      "correta": 0,
+      "fundamento": "O empregador responde pelos atos de seus empregados praticados no exercício da função, por força dos arts. 932, III e 933 do Código Civil. A existência de Código de Ética não isenta a empresa — ao contrário, demonstra que ela reconhecia o risco e falhou no dever de fiscalização efetiva. Trata-se de responsabilidade objetiva pela teoria do risco da atividade. O TST firmou que o dano moral decorrente de assédio praticado por superior hierárquico gera responsabilidade direta do empregador.",
+      "referencias": [
+        "Art. 932, III do CC",
+        "Art. 933 do CC",
+        "Art. 186 do CC",
+        "TST-RR-1000832-91.2016"
+      ],
+      "ponte": "Estabelecida a responsabilidade da empresa, vamos analisar a proteção no emprego durante o tratamento de saúde de Beatriz."
+    },
+    {
+      "fase": 3,
+      "label": "Estabilidade Acidentária",
+      "icone": "⚕️",
+      "narrativa": "Beatriz se afastou com CID F41 (síndrome de ansiedade) por 95 dias e recebeu auxílio-doença acidentário do INSS. Retornou ao trabalho e foi dispensada 3 meses depois. A empresa alega que a doença era 'pessoal', sem relação com o trabalho, não gerando qualquer estabilidade.",
+      "pergunta": "Beatriz tem direito à estabilidade provisória após o retorno do afastamento por doença ocupacional?",
+      "opcoes": [
+        "Sim. Doença com nexo causal com o trabalho equipara-se a acidente de trabalho, garantindo estabilidade de 12 meses após a alta médica.",
+        "Não. Apenas acidentes típicos (traumáticos) geram estabilidade; doenças psicológicas não estão abrangidas.",
+        "Tem estabilidade apenas durante o período de afastamento pelo INSS; ao retornar, pode ser dispensada normalmente.",
+        "Não existe estabilidade para empregados dispensados mais de 30 dias após o retorno de afastamento médico."
+      ],
+      "correta": 0,
+      "fundamento": "A doença ocupacional equipara-se ao acidente de trabalho (art. 20 da Lei 8.213/91). A síndrome de ansiedade decorrente de assédio moral tem nexo causal com o trabalho — o que pode ser comprovado por perícia médica e histórico funcional. Nesse caso, o empregado adquire estabilidade provisória de 12 meses após a cessação do auxílio-doença acidentário (art. 118 da Lei 8.213/91). A dispensa durante esse período é nula, garantindo reintegração ou indenização substitutiva, conforme a Súmula 378 do TST.",
+      "referencias": [
+        "Art. 118 da Lei 8.213/91",
+        "Art. 20 da Lei 8.213/91",
+        "Súmula 378 do TST",
+        "Art. 7º, XXVIII da CF/88"
+      ],
+      "ponte": null
+    }
+  ]
+}

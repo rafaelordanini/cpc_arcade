@@ -1,0 +1,73 @@
+{
+  "titulo": "Justa Causa — Abandono de Emprego",
+  "icone": "🚪",
+  "area": "Direito do Trabalho · CLT",
+  "requerente": "Pedro Henrique Lima (Motorista de Caminhão)",
+  "requerido": "Transportadora Veloz Express Ltda.",
+  "introducao": "Pedro trabalha como motorista na Transportadora Veloz há 3 anos. Após uma discussão com o gestor, sentiu-se injustamente tratado e deixou de comparecer ao trabalho por 35 dias sem qualquer comunicado. A empresa aplicou justa causa por abandono de emprego. Pedro alega que aguardava uma resolução interna do conflito. Você é o advogado de Pedro e precisa analisar se a justa causa é válida.",
+  "fases": [
+    {
+      "fase": 1,
+      "label": "Requisitos do Abandono",
+      "icone": "📋",
+      "narrativa": "Pedro faltou 35 dias consecutivos sem atestado médico, comunicado ou qualquer justificativa. A empresa enviou uma única notificação por carta registrada no 10º dia de ausência, mas Pedro não estava em casa e a carta foi devolvida pelos Correios sem entrega. A empresa então aplicou a justa causa.",
+      "pergunta": "Para configurar abandono de emprego como justa causa, quais são os requisitos além do prazo de faltas?",
+      "opcoes": [
+        "Além das faltas injustificadas (parâmetro de 30 dias), é necessário o animus abandonandi — a intenção demonstrada de não retornar ao emprego.",
+        "Basta provar que o empregado faltou por mais de 30 dias consecutivos, sem necessidade de qualquer outro elemento.",
+        "O empregador deve aguardar 60 dias de ausência antes de poder aplicar a justa causa por abandono.",
+        "O empregado deve ter comunicado formalmente sua intenção de não retornar para que o abandono seja validamente configurado."
+      ],
+      "correta": 0,
+      "fundamento": "O abandono de emprego (art. 482, 'i', da CLT) exige dois elementos cumulativos: (1) elemento objetivo — faltas injustificadas por período razoável (a Súmula 32 do TST usa 30 dias como parâmetro de presunção); e (2) elemento subjetivo — o animus abandonandi, a intenção de não retornar. Sem demonstrar essa intenção, as faltas podem gerar outras punições disciplinares, mas não necessariamente a justa causa por abandono. A Súmula 32 do TST estabelece presunção relativa de abandono após 30 dias, admitindo prova em contrário.",
+      "referencias": [
+        "Art. 482, 'i' da CLT",
+        "Súmula 32 do TST"
+      ],
+      "ponte": "Com os requisitos analisados, vamos verificar se a notificação enviada pela empresa foi válida."
+    },
+    {
+      "fase": 2,
+      "label": "Validade da Notificação",
+      "icone": "📬",
+      "narrativa": "A empresa enviou uma única carta registrada no 10º dia de ausência, intimando Pedro a retornar em 48 horas sob pena de justa causa. A carta foi devolvida pelos Correios com anotação 'ausente' — sem confirmação de entrega. A empresa não tentou qualquer outro meio de contato.",
+      "pergunta": "A notificação por carta devolvida sem entrega é suficiente para fundamentar a justa causa por abandono?",
+      "opcoes": [
+        "Não. A empresa deve comprovar que Pedro foi efetivamente notificado. Carta devolvida sem entrega fragiliza a justa causa, pois não garante a ciência do empregado.",
+        "Sim. A tentativa de notificação por carta registrada é suficiente, independentemente da confirmação de recebimento.",
+        "A notificação é dispensável quando as ausências superam 30 dias — a justa causa opera automaticamente por presunção legal.",
+        "O simples envio de e-mail institucional para o endereço do empregado já satisfaz o requisito de notificação formal."
+      ],
+      "correta": 0,
+      "fundamento": "Embora a CLT não fixe prazo expresso para notificação prévia no abandono, a jurisprudência do TST exige que o empregador demonstre ter dado oportunidade ao empregado de retornar, o que pressupõe ciência efetiva da comunicação. Carta devolvida sem entrega não garante o conhecimento do empregado. A boa prática — e a boa-fé objetiva (art. 422 do CC) — exige que o empregador tente outros meios: telegrama, WhatsApp documentado, visita ao endereço, contato com familiares. A ausência dessa diligência fragiliza juridicamente a justa causa.",
+      "referencias": [
+        "Art. 482, 'i' da CLT",
+        "Súmula 32 do TST",
+        "Art. 422 do CC — boa-fé objetiva"
+      ],
+      "ponte": "Com a justa causa fragilizada, vamos analisar as verbas devidas se ela for revertida pelo juiz."
+    },
+    {
+      "fase": 3,
+      "label": "Verbas na Reversão da Justa Causa",
+      "icone": "💰",
+      "narrativa": "O juiz reverteu a justa causa e a classificou como dispensa sem justa causa. Pedro trabalhou 3 anos com salário de R$ 3.000,00 e não tirou férias no último período aquisitivo completo. A empresa questiona quais verbas são devidas.",
+      "pergunta": "Revertida a justa causa para dispensa sem justa causa, Pedro tem direito a quais verbas?",
+      "opcoes": [
+        "Aviso prévio indenizado proporcional, 13º salário proporcional, férias vencidas + 1/3, saldo de salário, FGTS + multa de 40% e seguro-desemprego.",
+        "Apenas saldo de salário e FGTS sem multa, pois as faltas injustificadas compensam as demais verbas rescisórias.",
+        "Aviso prévio e FGTS com multa, mas sem férias, pois as faltas cortam integralmente o período aquisitivo.",
+        "Somente indenização por danos morais pela falsa imputação de justa causa, sem verbas rescisórias."
+      ],
+      "correta": 0,
+      "fundamento": "Revertida a justa causa para dispensa imotivada, o empregado faz jus a todas as verbas da dispensa sem justa causa: aviso prévio indenizado (proporcional ao tempo de serviço, conforme Lei 12.506/2011), 13º salário proporcional, férias vencidas (período completo não usufruído) e proporcionais + 1/3, saldo de salário, FGTS + multa rescisória de 40% e seguro-desemprego. As faltas anteriores podem gerar desconto de dias no saldo de salário, mas não eliminam os demais direitos rescisórios — justa causa inválida não produz efeitos.",
+      "referencias": [
+        "Art. 477 da CLT",
+        "Art. 7º, I da CF/88",
+        "Art. 18, §1º da Lei 8.036/90",
+        "Lei 12.506/2011 — aviso prévio proporcional"
+      ],
+      "ponte": null
+    }
+  ]
+}

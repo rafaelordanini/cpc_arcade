@@ -1,0 +1,74 @@
+{
+  "titulo": "Horas Extras — Banco de Horas Irregular",
+  "icone": "⏰",
+  "area": "Direito do Trabalho · CLT",
+  "requerente": "Marcos Alves (Operário Industrial)",
+  "requerido": "Metalúrgica Ferrão Ltda.",
+  "introducao": "Marcos trabalha na Metalúrgica Ferrão há 6 anos como operador de máquinas. A empresa adotou um sistema de banco de horas por comunicado interno do RH, sem qualquer acordo, exigindo que ele trabalhasse até 10 horas por dia sem pagar adicional de horas extras. Após ser dispensado sem justa causa, Marcos descobriu que o banco de horas acumulado jamais seria pago. Você é o advogado de Marcos.",
+  "fases": [
+    {
+      "fase": 1,
+      "label": "Validade do Banco de Horas",
+      "icone": "📋",
+      "narrativa": "A Metalúrgica Ferrão implementou o banco de horas por determinação interna do RH, afixando um comunicado no mural da fábrica. Marcos trabalhou 2 horas extras por dia durante 8 meses. A empresa alega que o comunicado interno é suficiente para compensar as horas extras sem pagamento de adicional.",
+      "pergunta": "O banco de horas implementado apenas por comunicado interno é válido?",
+      "opcoes": [
+        "Não. O banco de horas exige acordo coletivo ou, no mínimo, acordo individual escrito. Comunicado interno unilateral não tem força normativa para tanto.",
+        "Sim. O comunicado afixado no mural tem força de acordo tácito entre as partes.",
+        "Sim, desde que o banco de horas seja zerado ao final de cada mês.",
+        "Não tem validade alguma, pois banco de horas é proibido para trabalhadores industriais em qualquer hipótese."
+      ],
+      "correta": 0,
+      "fundamento": "O banco de horas (compensação de jornada) exige acordo coletivo ou, após a Reforma Trabalhista (Lei 13.467/2017), pode ser formalizado por acordo individual escrito para compensação em até 6 meses. Um comunicado interno unilateral do empregador não tem força normativa para substituir esse requisito. Sendo inválido o banco de horas, as horas além da 8ª diária são devidas como horas extras com adicional mínimo de 50%, conforme o art. 59 da CLT e a Súmula 85 do TST.",
+      "referencias": [
+        "Art. 59 da CLT",
+        "Art. 59-B da CLT",
+        "Súmula 85 do TST",
+        "Lei 13.467/2017"
+      ],
+      "ponte": "Reconhecida a invalidade do banco de horas, precisamos calcular os valores devidos a Marcos."
+    },
+    {
+      "fase": 2,
+      "label": "Adicional de Horas Extras",
+      "icone": "💰",
+      "narrativa": "Marcos trabalhava 10 horas por dia durante 8 meses com salário base de R$ 2.400,00. A empresa argumenta que o adicional aplicável seria de apenas 20%, conforme cláusula do seu regulamento interno, por ser um benefício 'diferenciado' que estaria acima do mínimo exigido.",
+      "pergunta": "Qual o adicional mínimo de horas extras garantido a Marcos pela Constituição Federal?",
+      "opcoes": [
+        "50% sobre o valor da hora normal. Norma interna da empresa não pode reduzir direito constitucional; apenas convenção coletiva pode elevar esse percentual.",
+        "20%, conforme o regulamento interno da empresa, que prevalece sobre a lei quando mais específico.",
+        "100%, pois qualquer trabalho além das 8 horas diárias é considerado extraordinário pela CLT.",
+        "30%, percentual fixado pela jurisprudência consolidada do TST para trabalhadores industriais."
+      ],
+      "correta": 0,
+      "fundamento": "A Constituição Federal (art. 7º, XVI) e a CLT (art. 59, §1º) garantem adicional mínimo de 50% sobre a hora normal para horas extras. Norma interna da empresa jamais pode reduzir esse piso constitucional — aplica-se sempre o princípio da norma mais favorável ao trabalhador. Somente negociação coletiva pode aumentar esse percentual, nunca reduzi-lo por ato unilateral patronal. O regulamento interno que prevê 20% é nulo nessa cláusula.",
+      "referencias": [
+        "Art. 7º, XVI da CF/88",
+        "Art. 59, §1º da CLT",
+        "Súmula 264 do TST"
+      ],
+      "ponte": "Com o adicional correto definido, vamos analisar o que acontece com o banco de horas na rescisão do contrato."
+    },
+    {
+      "fase": 3,
+      "label": "Pagamento na Rescisão",
+      "icone": "📄",
+      "narrativa": "Ao ser dispensado, Marcos tinha 160 horas acumuladas no banco de horas inválido. A empresa se recusa a pagá-las na rescisão, alegando que serão simplesmente 'zeradas' porque não houve tempo de compensação antes do desligamento.",
+      "pergunta": "O que ocorre com as horas acumuladas em banco de horas inválido quando o contrato é rescindido?",
+      "opcoes": [
+        "As horas devem ser pagas como horas extras com adicional de 50% na rescisão, pois o banco inválido não produz efeito compensatório.",
+        "As horas são perdidas, pois foi o empregado quem não as compensou dentro do prazo estabelecido.",
+        "As horas são convertidas em folgas a serem gozadas em até 30 dias após a rescisão.",
+        "A empresa pode optar entre pagar as horas ou conceder folgas equivalentes, conforme sua conveniência operacional."
+      ],
+      "correta": 0,
+      "fundamento": "Sendo o banco de horas inválido, as horas não compensadas devem ser pagas como horas extras na rescisão, acrescidas do adicional legal de 50%. A Súmula 85, IV, do TST e a OJ 420 da SDI-1 consolidam que as horas do banco inválido são devidas com todos os acréscimos legais. A empresa não pode 'zerar' créditos do empregado decorrentes de labor extraordinário — isso configuraria enriquecimento ilícito à custa do trabalhador.",
+      "referencias": [
+        "Art. 59 da CLT",
+        "Súmula 85, IV do TST",
+        "OJ 420 da SDI-1 do TST"
+      ],
+      "ponte": null
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "titulo": "FGTS — Depósitos Não Recolhidos",
+  "icone": "🏦",
+  "area": "Direito do Trabalho · FGTS",
+  "requerente": "Carla Mendes (Auxiliar Administrativa)",
+  "requerido": "Distribuidora Prata Viva Eireli",
+  "introducao": "Carla trabalhou 5 anos como auxiliar administrativa na Distribuidora Prata Viva. Ao ser dispensada sem justa causa, tentou sacar seu FGTS e descobriu que a empresa havia recolhido depósitos apenas nos primeiros 12 meses de contrato — os outros 48 meses ficaram sem depósito. A empresa alega dificuldade financeira e propõe parcelar a dívida. Você é o advogado de Carla.",
+  "fases": [
+    {
+      "fase": 1,
+      "label": "Obrigatoriedade do FGTS",
+      "icone": "📋",
+      "narrativa": "A Distribuidora Prata Viva argumenta que o não recolhimento do FGTS durante a crise financeira foi uma medida emergencial de sobrevivência empresarial, e que pretende regularizar os depósitos voluntariamente em 24 parcelas mensais. Apresenta projeções financeiras que demonstram capacidade futura de pagamento.",
+      "pergunta": "O empregador pode suspender os depósitos do FGTS durante uma crise financeira?",
+      "opcoes": [
+        "Não. O depósito do FGTS é obrigação legal mensal do empregador (alíquota de 8%), independente de sua situação financeira.",
+        "Sim, desde que notifique o empregado e a Caixa Econômica Federal sobre a suspensão temporária.",
+        "Sim, em casos de força maior devidamente documentados, o empregador pode suspender por até 12 meses.",
+        "Não, mas pode reduzir a alíquota de 8% para 2% mediante acordo com o sindicato da categoria."
+      ],
+      "correta": 0,
+      "fundamento": "O FGTS é direito constitucional do trabalhador (art. 7º, III da CF/88) e sua regularidade é obrigação legal mensal do empregador (art. 15 da Lei 8.036/90). A alíquota de 8% sobre a remuneração deve ser depositada até o dia 7 do mês seguinte ao da competência. Nenhuma crise financeira ou força maior autoriza a suspensão unilateral dos depósitos. A empresa inadimplente está sujeita: (1) a execução fiscal pela CEF; (2) reclamação trabalhista pelo empregado; (3) crime de apropriação indébita previdenciária.",
+      "referencias": [
+        "Art. 7º, III da CF/88",
+        "Art. 15 da Lei 8.036/90",
+        "Art. 22 da Lei 8.036/90"
+      ],
+      "ponte": "Definida a ilegalidade, vamos verificar qual é o prazo prescricional para Carla cobrar os depósitos não realizados."
+    },
+    {
+      "fase": 2,
+      "label": "Prescrição do FGTS",
+      "icone": "⏱️",
+      "narrativa": "A empresa alega que os primeiros 36 meses de inadimplência estão prescritos, pois o ajuizamento ocorreu mais de 5 anos após as primeiras omissões de depósito. Defende que a prescrição trabalhista quinquenal do art. 7º, XXIX da CF/88 extinguiria as pretensões mais antigas.",
+      "pergunta": "Qual é o prazo prescricional para cobrança de depósitos do FGTS não realizados?",
+      "opcoes": [
+        "30 anos para fatos anteriores a 13/11/2014 e 5 anos para fatos posteriores a essa data, conforme fixado pelo STF no RE 709.212.",
+        "5 anos, prazo geral da prescrição trabalhista quinquenal previsto na CLT e na Constituição.",
+        "2 anos após a extinção do contrato de trabalho, aplicando-se a prescrição bienal trabalhista.",
+        "10 anos, por se tratar de cobrança de obrigação pessoal prevista no Código Civil."
+      ],
+      "correta": 0,
+      "fundamento": "O STF, no RE 709.212 (Tema 608), fixou tese de repercussão geral: o prazo prescricional para cobrança de FGTS é de 30 anos para fatos geradores ANTERIORES a 13/11/2014 (data do julgamento) e de 5 anos para fatos POSTERIORES. Aplicando-se ao caso: os 48 meses de omissão devem ser analisados individualmente — os anteriores a 2014 seguem o prazo de 30 anos; os posteriores, o de 5 anos. Essa decisão superou a Súmula 362 do TST, que antes aplicava 30 anos de forma geral.",
+      "referencias": [
+        "RE 709.212/DF — STF (Tema 608)",
+        "Súmula 362 do TST (superada parcialmente)",
+        "Art. 23, §5º da Lei 8.036/90"
+      ],
+      "ponte": "Com a prescrição esclarecida, vamos verificar quais encargos incidem sobre os depósitos em atraso."
+    },
+    {
+      "fase": 3,
+      "label": "Multa e Encargos na Rescisão",
+      "icone": "💸",
+      "narrativa": "Carla quer saber se, além dos depósitos atrasados, tem direito a multa ou correção. A empresa propõe pagar apenas o valor principal dos depósitos em falta, sem qualquer acréscimo, argumentando boa-fé e dificuldade econômica.",
+      "pergunta": "Além dos depósitos em atraso, quais encargos a empresa deve pagar a Carla?",
+      "opcoes": [
+        "Atualização monetária, juros de mora, e na rescisão sem justa causa a multa de 40% calculada sobre o saldo total que deveria existir (incluindo os depósitos não realizados).",
+        "Apenas correção monetária pelo INPC, sem juros, pois a empresa agiu sem intenção de prejudicar.",
+        "Somente a multa de 40% calculada sobre os depósitos que foram efetivamente realizados nos 12 meses regulares.",
+        "Nenhum encargo adicional; o empregado tem direito apenas ao principal quando há proposta de parcelamento negociado."
+      ],
+      "correta": 0,
+      "fundamento": "Os depósitos do FGTS em atraso são acrescidos de atualização monetária e juros de mora (art. 22 da Lei 8.036/90). Além disso, na dispensa sem justa causa, a multa rescisória de 40% incide sobre o SALDO TOTAL que deveria existir na conta — incluindo os depósitos que deveriam ter sido feitos e não foram, conforme OJ 341 da SDI-1 do TST. A empresa não pode reduzir a base de cálculo da multa se beneficiando da própria inadimplência. Pagar apenas o principal é absolutamente insuficiente e não quita a dívida total.",
+      "referencias": [
+        "Art. 18, §1º da Lei 8.036/90",
+        "Art. 22 da Lei 8.036/90",
+        "OJ 341 da SDI-1 do TST"
+      ],
+      "ponte": null
+    }
+  ]
+}

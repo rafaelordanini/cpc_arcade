@@ -1,0 +1,80 @@
+{
+  "titulo": "Salário por Fora — Pagamento Extraoficial",
+  "icone": "💵",
+  "area": "Direito do Trabalho · Salário",
+  "requerente": "Fernanda Lima (Gerente de Vendas)",
+  "requerido": "Incorporadora Horizonte Real Ltda.",
+  "introducao": "Fernanda era gerente de vendas da Incorporadora Horizonte Real. Seu contracheque registrava salário de R$ 2.000,00, mas mensalmente recebia R$ 5.000,00 extras em dinheiro vivo como 'complemento salarial informal'. Após 4 anos e dispensa sem justa causa, a empresa quitou as verbas rescisórias calculadas apenas sobre os R$ 2.000,00 oficiais. Fernanda quer os reflexos do salário real. Você é o advogado de Fernanda.",
+  "fases": [
+    {
+      "fase": 1,
+      "label": "Prova do Salário Real",
+      "icone": "🔍",
+      "narrativa": "Fernanda possui: recibos manuscritos com assinatura do diretor; extratos bancários com depósitos mensais de R$ 5.000,00 de conta pessoal do sócio; e três ex-colegas dispostos a testemunhar sobre os pagamentos informais. A empresa nega qualquer pagamento extraoficial, alegando que os depósitos eram 'empréstimos pessoais' do sócio.",
+      "pergunta": "Com as provas disponíveis, Fernanda consegue comprovar o salário informal na Justiça do Trabalho?",
+      "opcoes": [
+        "Sim. Recibos informais assinados, extratos bancários e prova testemunhal são meios de prova válidos e suficientes para comprovar o salário real.",
+        "Não. Apenas o holerite oficial e os registros na CTPS têm validade para comprovar salário na Justiça do Trabalho.",
+        "Somente os recibos assinados têm valor; extratos bancários e testemunhos são provas frágeis e inadmissíveis.",
+        "A prova testemunhal sozinha é insuficiente; é obrigatória a perícia contábil para reconhecer salário informal."
+      ],
+      "correta": 0,
+      "fundamento": "A Justiça do Trabalho admite ampla liberdade probatória (art. 765 da CLT). Recibos informais assinados pelo representante da empresa têm valor de confissão escrita. Extratos bancários demonstram o fluxo de valores e a regularidade dos depósitos. Prova testemunhal corrobora os fatos. O conjunto dessas provas forma convicção suficiente para reconhecer o salário real. A tese de 'empréstimo' exige prova específica (contrato de mútuo, recibos de devolução) — na ausência, presume-se a natureza salarial dos valores pagos com regularidade.",
+      "referencias": [
+        "Art. 457 da CLT",
+        "Art. 765 da CLT",
+        "Art. 456 da CLT",
+        "Súmula 212 do TST"
+      ],
+      "ponte": "Reconhecido o salário real de R$ 7.000,00, vamos verificar os reflexos nas verbas trabalhistas de Fernanda."
+    },
+    {
+      "fase": 2,
+      "label": "Reflexos nas Verbas",
+      "icone": "📊",
+      "narrativa": "A Incorporadora argumenta que os R$ 5.000,00 mensais eram 'ajuda de custo' para despesas de representação comercial de Fernanda, e que ajudas de custo não integram o salário. Fernanda não tinha contrato escrito de ajuda de custo, nem apresentava qualquer comprovante de despesas.",
+      "speaker": {
+        "name": "ADV. DA EMPRESA",
+        "icon": "🏢",
+        "color": "#FF8800",
+        "text": "Esses valores eram ajuda de custo para despesas de representação! Ela recebia para cobrir gastos profissionais. Ajuda de custo não é salário — está na lei!"
+      },
+      "pergunta": "Os R$ 5.000,00 mensais sem comprovação de despesas integram o salário de Fernanda?",
+      "opcoes": [
+        "Sim. Pagamentos mensais fixos sem comprovação de despesas reais e sem contrato escrito são presumidamente salariais e integram todas as verbas.",
+        "Não. Qualquer valor pago além do salário registrado é automaticamente considerado ajuda de custo indenizatória.",
+        "Depende de laudo contábil que comprove a natureza de cada depósito realizado durante o contrato.",
+        "São salário apenas se o valor superar 50% do salário base registrado em carteira, o que aqui ocorre."
+      ],
+      "correta": 0,
+      "fundamento": "A ajuda de custo legítima é indenizatória e não salarial — mas exige que seja destinada a ressarcir despesas documentadas do empregado no interesse da empresa (art. 457, §2º da CLT). Sem contrato escrito, sem controle de gastos e sem qualquer comprovante de despesas, os pagamentos mensais regulares são presumidamente salariais. Reconhecida a natureza salarial, os R$ 5.000,00 refletem em: FGTS, 13º salário, férias + 1/3, aviso prévio, horas extras, adicional noturno e contribuições previdenciárias.",
+      "referencias": [
+        "Art. 457 da CLT",
+        "Art. 457, §2º da CLT (Lei 13.467/2017)",
+        "Súmula 318 do TST"
+      ],
+      "ponte": "Com os reflexos definidos, vamos analisar quem arca com as contribuições previdenciárias não recolhidas."
+    },
+    {
+      "fase": 3,
+      "label": "Encargos Previdenciários",
+      "icone": "🏛️",
+      "narrativa": "Reconhecido o salário real de R$ 7.000,00 mensais, o juiz determinou o recolhimento das contribuições previdenciárias sobre toda a diferença salarial não registrada. A empresa quer que Fernanda pague sua parte do INSS (empregado) sobre os valores reconhecidos judicialmente. Fernanda resiste, argumentando que ela foi vítima da irregularidade.",
+      "pergunta": "Quem deve arcar com a contribuição previdenciária do empregado sobre os salários informais reconhecidos judicialmente?",
+      "opcoes": [
+        "A empresa deve arcar com ambas as cotas (empregado e empregador) sobre os valores sonegados, pois foi ela quem criou a situação de irregularidade.",
+        "O empregado deve pagar sua cota do INSS, pois a obrigação tributária é personalíssima e intransferível.",
+        "O recolhimento sobre valores informais é sempre prescrito por falta de declaração fiscal oportuna.",
+        "O recolhimento previdenciário é facultativo quando os valores foram pagos em espécie sem documento."
+      ],
+      "correta": 0,
+      "fundamento": "O TST consolidou na OJ 363 da SDI-1 que, reconhecida diferença salarial não registrada por culpa exclusiva do empregador, a empresa deve arcar com a contribuição previdenciária tanto do empregador quanto do empregado (parte do trabalhador). O empregado que recebeu 'por fora' foi impedido de recolher regularmente — não pode ser penalizado duas vezes: primeiro pela sonegação patronal e depois pelo ônus tributário. A Súmula 368 do TST regulamenta que a responsabilidade pelo recolhimento é do empregador nessas circunstâncias.",
+      "referencias": [
+        "OJ 363 da SDI-1 do TST",
+        "Súmula 368 do TST",
+        "Art. 33, §5º da Lei 8.212/91"
+      ],
+      "ponte": null
+    }
+  ]
+}

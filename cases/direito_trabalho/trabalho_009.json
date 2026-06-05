@@ -1,0 +1,75 @@
+{
+  "titulo": "Rescisão Indireta — Falta Grave do Empregador",
+  "icone": "⚡",
+  "area": "Direito do Trabalho · Rescisão",
+  "requerente": "Juliana Rocha (Coordenadora de TI)",
+  "requerido": "Empresa de Tecnologia DataFast Ltda.",
+  "introducao": "Juliana é coordenadora de TI na DataFast há 6 anos, com salário de R$ 8.000,00. A empresa, sem qualquer negociação, reduziu seu salário para R$ 5.000,00 por memorando interno, alegando 'ajuste de mercado'. Juliana não aceita a redução mas teme perder o emprego. Quer desligar-se recebendo todos os direitos como se fosse dispensada sem justa causa. Você é o advogado de Juliana.",
+  "fases": [
+    {
+      "fase": 1,
+      "label": "Falta Grave do Empregador",
+      "icone": "⚖️",
+      "narrativa": "A DataFast argumenta que a redução salarial foi necessária por crise econômica e que o poder de gestão permite reestruturar a folha de pagamento. Alega ainda que Juliana aceitou tacitamente a redução ao continuar trabalhando após receber o memorando interno sem qualquer protesto formal.",
+      "pergunta": "A redução unilateral de R$ 3.000,00 no salário de Juliana configura falta grave que autoriza a rescisão indireta?",
+      "opcoes": [
+        "Sim. A redução salarial não negociada é alteração contratual lesiva e falta grave do empregador, autorizando a rescisão indireta com todos os direitos da dispensa sem justa causa.",
+        "Não. O poder diretivo permite reduzir salários em contexto de crise econômica mediante comunicado prévio por escrito.",
+        "Apenas se a redução superar 30% do salário; reduções proporcionalmente menores são toleradas pelo poder diretivo.",
+        "Não configura falta grave; apenas gera direito a indenização pela diferença salarial retroativa sem rescisão."
+      ],
+      "correta": 0,
+      "fundamento": "A CLT veda expressamente alterações contratuais unilaterais prejudiciais ao empregado (art. 468). A Constituição Federal (art. 7º, VI) proíbe redução salarial, salvo por convenção ou acordo coletivo. A redução por memorando interno viola ambas as normas e configura falta grave do empregador tipificada no art. 483, 'd' da CLT ('não cumprir as obrigações do contrato'). Continuar trabalhando após a lesão não implica aceitação tácita — a Súmula 51 do TST protege os direitos adquiridos do trabalhador contra alterações prejudiciais.",
+      "referencias": [
+        "Art. 468 da CLT",
+        "Art. 483 da CLT",
+        "Art. 7º, VI da CF/88",
+        "Súmula 51 do TST"
+      ],
+      "ponte": "Configurada a falta grave, vamos analisar o procedimento correto para que Juliana requeira a rescisão indireta."
+    },
+    {
+      "fase": 2,
+      "label": "Procedimento da Rescisão Indireta",
+      "icone": "📝",
+      "narrativa": "Juliana pergunta se deve simplesmente parar de trabalhar, notificar a empresa por carta ou ajuizar ação judicial antes de se desligar. Ela teme que, se parar de comparecer, a empresa aplique justa causa por abandono de emprego.",
+      "pergunta": "Qual é o procedimento juridicamente mais seguro para Juliana obter a rescisão indireta?",
+      "opcoes": [
+        "Continuar trabalhando e ajuizar reclamação trabalhista pedindo que o juiz declare a rescisão indireta e condene a empresa ao pagamento das verbas rescisórias.",
+        "Parar de trabalhar imediatamente e notificar a empresa por carta, sem necessidade de ação judicial prévia.",
+        "Apresentar pedido de demissão normal e depois processar a empresa pelas diferenças salariais retroativas.",
+        "A rescisão indireta exige que Juliana primeiro esgote os recursos internos de RH e a mediação sindical obrigatória."
+      ],
+      "correta": 0,
+      "fundamento": "A rescisão indireta pode ser declarada judicialmente sem que o empregado precise se afastar previamente. A estratégia mais segura é: (1) continuar trabalhando, preservando o vínculo e a remuneração; (2) documentar todas as irregularidades por escrito; (3) ajuizar reclamação trabalhista pedindo a rescisão indireta. Parar de trabalhar sem decisão judicial expõe Juliana ao risco de ter as ausências interpretadas como abandono de emprego, com inversão do ônus da situação. A OJ 215 da SDI-1 do TST confirma esse entendimento.",
+      "referencias": [
+        "Art. 483 da CLT",
+        "Art. 484 da CLT",
+        "OJ 215 da SDI-1 do TST"
+      ],
+      "ponte": "Com o procedimento definido, vamos confirmar quais verbas Juliana receberá com a rescisão indireta declarada."
+    },
+    {
+      "fase": 3,
+      "label": "Verbas da Rescisão Indireta",
+      "icone": "💰",
+      "narrativa": "O juiz declarou a rescisão indireta. A DataFast alega que Juliana não tem direito à multa de 40% do FGTS nem ao seguro-desemprego, pois foi ela mesma quem 'provocou' o encerramento do contrato ao ajuizar a ação, equiparando-se a um pedido de demissão.",
+      "pergunta": "Na rescisão indireta reconhecida judicialmente, Juliana faz jus às verbas da dispensa sem justa causa?",
+      "opcoes": [
+        "Sim. A rescisão indireta equipara-se integralmente à dispensa sem justa causa: aviso prévio, 13º, férias, FGTS + multa de 40% e seguro-desemprego.",
+        "Não. A rescisão indireta é equiparada ao pedido de demissão, sem direito à multa do FGTS nem ao seguro-desemprego.",
+        "Juliana recebe apenas indenização pelos danos causados pela redução salarial, sem as demais verbas rescisórias.",
+        "Tem direito ao FGTS sem multa, pois a rescisão indireta é considerada hipótese de culpa recíproca das partes."
+      ],
+      "correta": 0,
+      "fundamento": "A rescisão indireta (art. 483 da CLT) é a ruptura contratual por falta grave do EMPREGADOR — a 'justa causa do patrão'. Seus efeitos são idênticos aos da dispensa sem justa causa (art. 484 da CLT): aviso prévio indenizado, 13º proporcional, férias proporcionais + 1/3, saldo de salário, saque do FGTS com multa de 40% e seguro-desemprego. Não se confunde com pedido de demissão — que é ato voluntário do empregado sem falta do empregador. O art. 484 da CLT determina expressamente essa equiparação.",
+      "referencias": [
+        "Art. 483 da CLT",
+        "Art. 484 da CLT",
+        "Art. 18, §1º da Lei 8.036/90",
+        "Súmula 44 do TST"
+      ],
+      "ponte": null
+    }
+  ]
+}
