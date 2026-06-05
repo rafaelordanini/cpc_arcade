@@ -1,0 +1,80 @@
+{
+  "titulo": "Equiparação Salarial — Trabalho de Igual Valor",
+  "icone": "⚖️",
+  "area": "Direito do Trabalho · Salário",
+  "requerente": "Mariana Castro (Analista de Marketing Sênior)",
+  "requerido": "Agência Criativa Bravado S.A.",
+  "introducao": "Mariana é analista de marketing sênior na Agência Bravado há 3 anos. Ela descobriu que Carlos, colega contratado há 1 ano, exerce as mesmas funções nos mesmos projetos, recebendo R$ 1.500,00 a mais por mês. A empresa alega que Carlos tem 'experiência de mercado diferenciada' que justifica a diferença. Você é o advogado de Mariana.",
+  "fases": [
+    {
+      "fase": 1,
+      "label": "Requisitos da Equiparação",
+      "icone": "🔍",
+      "narrativa": "Mariana e Carlos exercem a mesma função de 'Analista de Marketing Sênior' no mesmo estabelecimento em São Paulo, para os mesmos clientes, com mesma produtividade e qualidade técnica aferidas nas avaliações internas. Carlos foi contratado há 1 ano; Mariana há 3 anos — ela tem mais tempo na empresa, mas Carlos ganhou mais.",
+      "pergunta": "Quais são os requisitos legais para a equiparação salarial que Mariana precisa demonstrar?",
+      "opcoes": [
+        "Identidade de função, mesmo empregador, mesmo estabelecimento, trabalho de igual valor (mesma produtividade e qualidade) e diferença de tempo na função não superior a 4 anos.",
+        "Apenas a identidade de cargo no organograma da empresa, sem necessidade de comparar produtividade.",
+        "Identidade de função e que o salário de Mariana esteja abaixo da média salarial de mercado para a função.",
+        "Igualdade de tempo de empresa, mesmo cargo e mesmo gestor imediato, sem exigência de comparação individual."
+      ],
+      "correta": 0,
+      "fundamento": "O art. 461 da CLT (com a redação da Reforma Trabalhista de 2017) exige para equiparação salarial: (1) identidade de função; (2) mesmo empregador; (3) mesmo estabelecimento; (4) trabalho de igual valor — mesma produtividade e qualidade técnica; (5) diferença de tempo na FUNÇÃO não superior a 4 anos; e (6) diferença de tempo entre os paradigmas (entre si) não superior a 2 anos. Mariana tem 3 anos na função; Carlos, 1 ano — diferença de 2 anos, dentro do limite. Todos os requisitos estão presentes.",
+      "referencias": [
+        "Art. 461 da CLT",
+        "Art. 461, §1º da CLT (Lei 13.467/2017)",
+        "Súmula 6 do TST"
+      ],
+      "ponte": "Verificados os requisitos, vamos analisar as excludentes que a Agência Bravado pode invocar."
+    },
+    {
+      "fase": 2,
+      "label": "Excludentes da Equiparação",
+      "icone": "🛡️",
+      "narrativa": "A empresa alega que Carlos tem MBA internacional e 8 anos de experiência em agências multinacionais antes de ser contratado pela Bravado, o que justificaria o salário maior. Apresenta também um quadro de carreira homologado em convenção coletiva que regulamenta promoções por mérito.",
+      "speaker": {
+        "name": "ADV. DA EMPRESA",
+        "icon": "🏢",
+        "color": "#FF8800",
+        "text": "Carlos tem MBA internacional e 8 anos de experiência global! Sua expertise é incomparável. E temos quadro de carreira homologado em convenção coletiva. Não há equiparação possível!"
+      },
+      "pergunta": "A experiência anterior de Carlos e o quadro de carreira são excludentes válidos da equiparação salarial?",
+      "opcoes": [
+        "A experiência ANTERIOR à contratação não é excludente válido por lei. O quadro de carreira pode ser excludente se homologado por norma coletiva com critérios objetivos de promoção.",
+        "Sim. Qualquer diferença de qualificação ou experiência de mercado é suficiente para afastar a equiparação salarial.",
+        "A experiência anterior é sempre excludente automática, independentemente de prova ou homologação.",
+        "Após a Reforma Trabalhista, a equiparação salarial foi suprimida quando há quadro de carreira, sem qualquer condição adicional."
+      ],
+      "correta": 0,
+      "fundamento": "O art. 461, §1º da CLT considera 'trabalho de igual valor' aquele executado com mesma produtividade e qualidade na FUNÇÃO DENTRO DA EMPRESA — não considera experiência anterior. Experiência prévia à contratação não é excludente legal. O quadro de carreira, por sua vez, pode ser excludente (art. 461, §2º da CLT) se: (1) for homologado pelo Ministério do Trabalho ou fixado por norma coletiva; e (2) estabelecer critérios de promoção objetivos por mérito E por antiguidade. O quadro que prevê apenas mérito subjetivo não afasta a equiparação (Súmula 6, II do TST).",
+      "referencias": [
+        "Art. 461, §1º da CLT",
+        "Art. 461, §2º da CLT",
+        "Súmula 6, II do TST",
+        "Súmula 6, VI do TST"
+      ],
+      "ponte": "Com as excludentes analisadas, vamos calcular o que Mariana pode receber em diferenças salariais e reflexos."
+    },
+    {
+      "fase": 3,
+      "label": "Diferenças Salariais e Reflexos",
+      "icone": "💰",
+      "narrativa": "O juiz reconheceu a equiparação de Mariana com Carlos, determinando as diferenças dos últimos 5 anos (dentro da prescrição quinquenal). A diferença é de R$ 1.500,00/mês. A empresa questiona se as diferenças geram apenas pagamento direto ou se há reflexos em outras verbas.",
+      "pergunta": "As diferenças salariais de R$ 1.500,00/mês reconhecidas geram reflexos em outras verbas trabalhistas?",
+      "opcoes": [
+        "Sim. As diferenças se refletem em 13º salário, férias + 1/3, FGTS, horas extras e aviso prévio de todo o período reconhecido.",
+        "Não. O pagamento das diferenças salariais é a única condenação possível na equiparação salarial.",
+        "Apenas em 13º salário e FGTS; as demais verbas são calculadas sobre o salário base registrado em carteira.",
+        "Sim, mas apenas nas verbas geradas após o ajuizamento da ação, sem efeito retroativo."
+      ],
+      "correta": 0,
+      "fundamento": "As diferenças salariais decorrentes de equiparação geram reflexos em todas as verbas cujo cálculo tem o salário como base, retroativamente ao período de prescrição quinquenal. Isso inclui: 13º salário de cada ano, férias + 1/3, FGTS (8% sobre as diferenças + multa se houver rescisão), adicional de horas extras (calculado sobre o salário correto) e aviso prévio. O princípio é que Mariana deve ser colocada na posição em que estaria se a igualdade salarial fosse praticada desde o início (Súmula 6, VII do TST).",
+      "referencias": [
+        "Art. 461 da CLT",
+        "Súmula 6, VII do TST",
+        "Art. 7º, XXX da CF/88"
+      ],
+      "ponte": null
+    }
+  ]
+}

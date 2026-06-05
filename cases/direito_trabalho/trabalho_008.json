@@ -1,0 +1,81 @@
+{
+  "titulo": "Acidente de Trabalho — Negligência do Empregador",
+  "icone": "⚠️",
+  "area": "Direito do Trabalho · Acidente",
+  "requerente": "Antônio Ferreira (Eletricista Industrial)",
+  "requerido": "Metalúrgica Ômega S.A.",
+  "introducao": "Antônio é eletricista industrial na Metalúrgica Ômega há 7 anos. Durante manutenção de um painel elétrico de alta tensão, sofreu descarga elétrica que causou queimaduras graves no braço direito e perda parcial dos movimentos. A investigação revelou que o EPI fornecido estava com defeito e que a empresa não realizava inspeções periódicas nos equipamentos. Você é o advogado de Antônio.",
+  "fases": [
+    {
+      "fase": 1,
+      "label": "Nexo Causal e Culpa",
+      "icone": "🔗",
+      "narrativa": "A Metalúrgica Ômega alega que o acidente ocorreu por culpa exclusiva de Antônio, que teria desrespeitado o protocolo de segurança ao não testar o EPI antes do uso. A empresa apresenta o PPRA (Programa de Prevenção de Riscos Ambientais) atualizado e comprovantes de treinamentos realizados semestralmente.",
+      "pergunta": "Para responsabilizar o empregador pelo acidente, qual elemento é fundamental demonstrar?",
+      "opcoes": [
+        "O nexo causal entre a conduta culposa (ou omissão) do empregador — EPI defeituoso e ausência de inspeções — e o dano sofrido por Antônio.",
+        "Apenas a existência do dano físico; a responsabilidade do empregador é sempre objetiva e automática.",
+        "A intenção dolosa do empregador em causar o acidente, que é requisito indispensável para responsabilização.",
+        "O registro da CAT (Comunicação de Acidente de Trabalho) pelo empregador, sem o qual não há como pleitear indenização."
+      ],
+      "correta": 0,
+      "fundamento": "A responsabilidade civil do empregador em acidente de trabalho é, em regra, SUBJETIVA (art. 7º, XXVIII da CF/88), exigindo prova de culpa (negligência, imprudência ou imperícia) e nexo causal. O EPI defeituoso e a ausência de inspeções periódicas configuram negligência do empregador, que tem o dever legal de fornecer EPI em perfeito estado e de fiscalizar seu uso (art. 157 e 166 da CLT). Excepcionalmente, em atividades de risco acentuado, o STF admite responsabilidade objetiva (Tema 932 — RE 828.040).",
+      "referencias": [
+        "Art. 7º, XXVIII da CF/88",
+        "Art. 157 da CLT",
+        "Art. 166 da CLT",
+        "RE 828.040 — STF (Tema 932)"
+      ],
+      "ponte": "Estabelecido o nexo causal, vamos calcular as indenizações devidas a Antônio pela incapacidade permanente."
+    },
+    {
+      "fase": 2,
+      "label": "Cálculo da Indenização",
+      "icone": "💰",
+      "narrativa": "Antônio perdeu 40% da capacidade laborativa do braço direito (incapacidade parcial permanente). Ganhava R$ 3.500,00/mês antes do acidente. A empresa oferece R$ 10.000,00 de indenização única para encerrar o caso amigavelmente.",
+      "speaker": {
+        "name": "PREPOSTO DA EMPRESA",
+        "icon": "🏭",
+        "color": "#FF8800",
+        "text": "Lamentamos o ocorrido. A empresa oferece R$ 10.000,00 como gesto humanitário. É uma proposta justa e encerra tudo de uma vez. Aceite agora!"
+      },
+      "pergunta": "Como deve ser calculada a indenização pela incapacidade laborativa parcial e permanente de Antônio?",
+      "opcoes": [
+        "Pensão mensal vitalícia de R$ 1.400,00 (40% de R$ 3.500,00), além de indenizações autônomas por danos morais e estéticos.",
+        "Indenização única de 12 meses de salário, que encerra definitivamente todas as obrigações do empregador.",
+        "Apenas ressarcimento das despesas médicas e hospitalares comprovadas, sem pensão mensal.",
+        "A indenização é fixada exclusivamente pelo INSS via benefício por incapacidade, sem responsabilidade adicional do empregador."
+      ],
+      "correta": 0,
+      "fundamento": "O art. 950 do Código Civil determina que, quando o acidente reduz a capacidade de trabalho da vítima, o ofensor deve pagar pensão correspondente à proporção da incapacidade sofrida. No caso: R$ 1.400,00/mês (40% de R$ 3.500,00) de forma vitalícia. Além disso, são autônomos e cumuláveis: (1) danos morais — sofrimento, angústia e trauma; (2) danos estéticos — sequelas visíveis e permanentes (Súmula 37 do STJ). A oferta de R$ 10.000,00 equivale a menos de 6 meses de pensão — é absolutamente insuficiente e deve ser rejeitada.",
+      "referencias": [
+        "Art. 950 do CC",
+        "Art. 944 do CC",
+        "Súmula 37 do STJ — danos cumuláveis",
+        "Art. 7º, XXVIII da CF/88"
+      ],
+      "ponte": "Com as indenizações dimensionadas, vamos verificar a estabilidade de Antônio no emprego após o retorno."
+    },
+    {
+      "fase": 3,
+      "label": "Estabilidade Acidentária",
+      "icone": "🛡️",
+      "narrativa": "Antônio recebeu alta médica há 5 meses e retornou ao trabalho. A empresa quer dispensá-lo agora, alegando reestruturação organizacional. O acidente ocorreu há 17 meses e a alta médica foi dada há 5 meses.",
+      "pergunta": "Antônio pode ser dispensado neste momento sem nulidade?",
+      "opcoes": [
+        "Não. A estabilidade acidentária é de 12 meses APÓS a alta médica. Como a alta ocorreu há apenas 5 meses, a dispensa agora seria nula.",
+        "Sim. A estabilidade de 12 meses conta da data do acidente — há 17 meses —, portanto já expirou.",
+        "Sim. Após o retorno ao trabalho, a estabilidade acidentária cessa imediatamente, qualquer que seja o prazo.",
+        "Depende de o empregado provar que ainda realiza tratamento médico contínuo após a alta."
+      ],
+      "correta": 0,
+      "fundamento": "O art. 118 da Lei 8.213/91 garante estabilidade provisória de 12 meses após a CESSAÇÃO DO AUXÍLIO-DOENÇA ACIDENTÁRIO — isto é, 12 meses a partir da alta médica, não da data do acidente. Como a alta foi há apenas 5 meses, o período de estabilidade (12 meses) ainda não se completou — só terminará 7 meses após hoje. A dispensa agora é nula de pleno direito. Antônio tem direito à reintegração ao emprego ou, alternativamente, à indenização substitutiva equivalente ao período de estabilidade não cumprido.",
+      "referencias": [
+        "Art. 118 da Lei 8.213/91",
+        "Súmula 378, III do TST",
+        "OJ 105 da SDI-2 do TST"
+      ],
+      "ponte": null
+    }
+  ]
+}

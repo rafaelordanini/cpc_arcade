@@ -1,0 +1,72 @@
+{
+  "titulo": "Intervalo Intrajornada — Supressão Irregular",
+  "icone": "🍽️",
+  "area": "Direito do Trabalho · Jornada",
+  "requerente": "Roberto Souza (Operador de Telemarketing)",
+  "requerido": "Central de Atendimento ConnectPlus S.A.",
+  "introducao": "Roberto trabalha 8 horas diárias na ConnectPlus como operador de telemarketing. A empresa concede apenas 20 minutos de pausa para refeição, invocando uma convenção coletiva que autorizaria essa redução. Roberto quer saber se tem direito a intervalo maior e o que pode cobrar pela supressão há 4 anos. Você é o advogado de Roberto.",
+  "fases": [
+    {
+      "fase": 1,
+      "label": "Direito ao Intervalo Mínimo",
+      "icone": "⏰",
+      "narrativa": "A ConnectPlus apresenta convenção coletiva firmada com o sindicato que reduz o intervalo para 20 minutos. A empresa invoca a prevalência do negociado sobre o legislado, conforme a Reforma Trabalhista de 2017, para defender a validade plena da cláusula coletiva.",
+      "pergunta": "A convenção coletiva pode reduzir o intervalo intrajornada para 20 minutos em jornada de 8 horas?",
+      "opcoes": [
+        "Não. Após a Reforma Trabalhista, a negociação coletiva pode reduzir o intervalo, mas jamais abaixo do piso mínimo de 30 minutos para jornadas superiores a 6 horas.",
+        "Sim, sem qualquer limite mínimo. A autonomia coletiva prevalece integralmente sobre a CLT após a Reforma.",
+        "Sim, a negociação coletiva pode estabelecer qualquer prazo, inclusive zero minutos, para jornadas de até 8 horas.",
+        "Não. O intervalo intrajornada é direito absoluto de 1 hora e não pode ser reduzido sequer por convenção coletiva."
+      ],
+      "correta": 0,
+      "fundamento": "A Lei 13.467/2017 (Reforma Trabalhista) alterou o art. 71 da CLT, inserindo o art. 611-A, III, que permite a negociação coletiva reduzir o intervalo intrajornada para no mínimo 30 minutos em jornadas superiores a 6 horas. Esse piso de 30 minutos é inegociável — a convenção que prevê 20 minutos viola esse limite mínimo e é nula nessa cláusula. Roberto tem direito a no mínimo 30 minutos de intervalo, independentemente do que prevê a convenção.",
+      "referencias": [
+        "Art. 71 da CLT",
+        "Art. 611-A, III da CLT",
+        "Lei 13.467/2017"
+      ],
+      "ponte": "Com o intervalo mínimo fixado em 30 minutos, vamos verificar o que Roberto pode cobrar pela supressão dos 10 minutos diários."
+    },
+    {
+      "fase": 2,
+      "label": "Pagamento pela Supressão",
+      "icone": "💰",
+      "narrativa": "A ConnectPlus admite que concede apenas 20 minutos, mas argumenta que a supressão dos 10 minutos restantes gera, no máximo, pagamento simples (sem adicional) pelo período suprimido. Não há qualquer pagamento até hoje sobre esses 10 minutos diários.",
+      "pergunta": "O que é devido a Roberto pela supressão diária de 10 minutos do intervalo intrajornada?",
+      "opcoes": [
+        "O pagamento do período suprimido (10 minutos por dia) com acréscimo mínimo de 50% sobre o valor da hora normal.",
+        "O pagamento integral do intervalo de 1 hora como hora extra com adicional de 100%, pois toda supressão é total.",
+        "Apenas advertência disciplinar ao empregador, sem qualquer repercussão financeira sobre o trabalhador.",
+        "Indenização de meio salário por cada dia em que o intervalo não foi concedido corretamente."
+      ],
+      "correta": 0,
+      "fundamento": "A Reforma Trabalhista (Lei 13.467/2017) alterou o §4º do art. 71 da CLT: antes, a supressão total ou parcial do intervalo obrigava o pagamento do intervalo inteiro como hora extra. Após a reforma, para fatos ocorridos a partir de 11/11/2017, o empregador deve pagar apenas o período suprimido (os 10 minutos diários), acrescido de 50% sobre o valor da hora normal. Esse é o regime aplicável ao caso de Roberto, considerando que a supressão ocorre após a Reforma. A Súmula 437 do TST foi parcialmente superada nesse aspecto.",
+      "referencias": [
+        "Art. 71, §4º da CLT (Lei 13.467/2017)",
+        "Súmula 437 do TST (parcialmente superada)"
+      ],
+      "ponte": "Calculada a dívida, precisamos alertar Roberto sobre o prazo para ajuizar a reclamação trabalhista."
+    },
+    {
+      "fase": 3,
+      "label": "Prescrição — Urgência da Ação",
+      "icone": "📅",
+      "narrativa": "Roberto pensa em aguardar mais 3 anos antes de entrar com a ação, pois quer continuar na empresa sem conflito. A supressão ocorre há 4 anos. Você precisa alertá-lo sobre os riscos dessa espera e explicar como a prescrição trabalhista funciona.",
+      "pergunta": "Quais são os prazos prescricionais que Roberto precisa observar?",
+      "opcoes": [
+        "Prescrição bienal: 2 anos após a extinção do contrato para ajuizar. Prescrição quinquenal: mesmo durante o contrato, só pode cobrar créditos dos últimos 5 anos — que correm continuamente.",
+        "Prescrição de 2 anos contados a partir de cada lesão individual, independentemente da data da extinção do contrato.",
+        "Não há prescrição enquanto o contrato estiver vigente; o prazo de 2 anos começa apenas após a demissão.",
+        "O prazo é de 5 anos contados a partir da data da demissão, independente de quando ocorreu cada lesão."
+      ],
+      "correta": 0,
+      "fundamento": "A prescrição trabalhista tem duas dimensões simultâneas (art. 7º, XXIX da CF/88 e art. 11 da CLT): (1) prescrição bienal — o empregado tem 2 anos após a extinção do contrato para ajuizar a ação; (2) prescrição quinquenal — mesmo durante o contrato vigente, o empregado só pode cobrar créditos dos últimos 5 anos. Essa contagem de 5 anos é contínua e não espera a demissão. Se Roberto aguardar mais 3 anos, perderá o direito de cobrar os primeiros 3 anos de supressão de intervalo — que já somam um valor expressivo.",
+      "referencias": [
+        "Art. 7º, XXIX da CF/88",
+        "Art. 11 da CLT",
+        "Súmula 308 do TST"
+      ],
+      "ponte": null
+    }
+  ]
+}

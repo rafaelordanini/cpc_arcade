@@ -1,0 +1,80 @@
+{
+  "titulo": "Trabalho Intermitente — Direitos do Trabalhador",
+  "icone": "🔄",
+  "area": "Direito do Trabalho · Contrato Intermitente",
+  "requerente": "Diego Santos (Garçom Intermitente)",
+  "requerido": "Restaurante Sabor & Arte Ltda.",
+  "introducao": "Diego foi contratado como garçom pelo Restaurante Sabor & Arte sob contrato de trabalho intermitente após a Reforma Trabalhista de 2017. Nos primeiros 6 meses foi convocado regularmente; depois ficou 3 meses sem qualquer convocação, período em que trabalhou em outro restaurante. O Sabor & Arte quer rescindir o contrato alegando 'abandono' e recusa reiterada de convocações. Você é o advogado de Diego.",
+  "fases": [
+    {
+      "fase": 1,
+      "label": "Direito de Recusar Convocações",
+      "icone": "📋",
+      "narrativa": "O restaurante argumenta que Diego cometeu infração grave ao recusar 3 convocações no último mês, alegando que, por ter contrato de trabalho firmado, ele é obrigado a comparecer sempre que convocado. Diego afirma que tinha outros compromissos profissionais naquelas datas.",
+      "pergunta": "Diego pode recusar convocações no contrato de trabalho intermitente sem ser punido disciplinarmente?",
+      "opcoes": [
+        "Sim. O trabalhador intermitente pode aceitar ou recusar convocações livremente, e a recusa não configura falta nem pode fundamentar justa causa.",
+        "Não. Uma vez contratado, o trabalhador intermitente é obrigado a atender todas as convocações sob pena de justa causa por indisciplina.",
+        "Pode recusar uma convocação por mês; recusas além disso geram advertência e, se reiteradas, justa causa.",
+        "A recusa só é permitida com apresentação de atestado médico ou documento formal que comprove o impedimento."
+      ],
+      "correta": 0,
+      "fundamento": "O art. 452-A, §3º da CLT é expresso: o empregado convocado pode aceitar ou recusar a convocação, e a recusa não descaracteriza o vínculo empregatício nem o estado de subordinação. Essa é característica essencial do contrato intermitente — o trabalhador não tem obrigação de exclusividade e pode trabalhar para outros empregadores. A recusa de convocação, por si só, não pode fundamentar justa causa por desídia, insubordinação ou abandono de emprego.",
+      "referencias": [
+        "Art. 452-A da CLT",
+        "Art. 452-A, §3º da CLT (Lei 13.467/2017)",
+        "Art. 452-B da CLT"
+      ],
+      "ponte": "Com a liberdade de recusa estabelecida, vamos analisar o período de 3 meses sem nenhuma convocação do restaurante."
+    },
+    {
+      "fase": 2,
+      "label": "Período Sem Convocação",
+      "icone": "📅",
+      "narrativa": "Durante os 3 meses sem convocação, Diego trabalhou 2 meses como garçom em outro restaurante. O Sabor & Arte agora alega que Diego 'abandonou' o emprego ao trabalhar para o concorrente e que o contrato foi automaticamente encerrado pela inatividade prolongada.",
+      "speaker": {
+        "name": "GERENTE DO RESTAURANTE",
+        "icon": "🍽️",
+        "color": "#FF8800",
+        "text": "Diego trabalhou para um concorrente direto! Isso é abandono de emprego e deslealdade total. O contrato acabou por iniciativa dele. Não devemos nada!"
+      },
+      "pergunta": "O período de 3 meses sem convocação e o trabalho para outro empregador encerram o contrato de Diego?",
+      "opcoes": [
+        "Não. No contrato intermitente, períodos de inatividade são naturais e o trabalhador pode ter múltiplos vínculos simultâneos. Ausência de convocação não encerra o contrato.",
+        "Sim. Trabalhar para um restaurante concorrente durante o contrato configura quebra de confiança e autoriza a rescisão por justa causa.",
+        "Sim. Mais de 30 dias sem prestação de serviços encerra automaticamente qualquer contrato de trabalho por abandono.",
+        "Depende de cláusula de exclusividade no contrato; sem ela o juiz decide caso a caso."
+      ],
+      "correta": 0,
+      "fundamento": "O contrato intermitente pressupõe que períodos de inatividade são normais e inerentes à sua natureza (art. 452-B da CLT). O trabalhador não precisa de exclusividade e pode firmar outros contratos — inclusive com empregadores do mesmo setor, salvo cláusula contratual específica (que deve ser expressa e negociada). A ausência de convocações é escolha do empregador — não pode ser interpretada como abandono do empregado. O vínculo permanece vigente até rescisão formal por uma das partes, com cumprimento dos procedimentos do art. 452-C da CLT.",
+      "referencias": [
+        "Art. 452-A da CLT",
+        "Art. 452-B da CLT",
+        "Art. 452-C da CLT"
+      ],
+      "ponte": "Esclarecida a continuidade do vínculo, vamos verificar todos os direitos rescisórios de Diego ao final do contrato."
+    },
+    {
+      "fase": 3,
+      "label": "Direitos Rescisórios Intermitentes",
+      "icone": "💰",
+      "narrativa": "O restaurante decide encerrar o contrato de Diego sem justa causa. Diego trabalhou efetivamente 80 dias nos 6 meses de convocações, com salário de R$ 25,00/hora e média de 8 horas por dia convocado. A empresa quer pagar apenas os dias trabalhados, sem qualquer verba rescisória adicional.",
+      "pergunta": "Quais são os direitos de Diego ao encerramento do contrato intermitente sem justa causa?",
+      "opcoes": [
+        "Saldo de salário, férias proporcionais + 1/3, 13º proporcional e FGTS com multa de 40% — todos calculados sobre as horas efetivamente trabalhadas.",
+        "Apenas o pagamento pelas horas trabalhadas. O contrato intermitente não gera férias, 13º salário ou FGTS.",
+        "Somente verbas dos últimos 3 meses de trabalho efetivo; os anteriores estão prescritos por cláusula contratual.",
+        "No contrato intermitente, não existe rescisão formal — o vínculo cessa sem qualquer obrigação financeira adicional."
+      ],
+      "correta": 0,
+      "fundamento": "O trabalhador intermitente tem todos os direitos trabalhistas calculados proporcionalmente ao período trabalhado. A CLT (art. 452-A, §6º) garante, ao final de cada período de prestação de serviços: remuneração, férias proporcionais + 1/3, 13º proporcional, RSR (repouso semanal remunerado) e adicional noturno quando aplicável. O FGTS de 8% é recolhido mensalmente sobre os valores pagos. Na rescisão sem justa causa, a multa de 40% do FGTS incide sobre todo o saldo acumulado — exatamente como em qualquer outro contrato de trabalho. O seguro-desemprego pode ser devido se cumpridos os requisitos mínimos da Lei 7.998/90.",
+      "referencias": [
+        "Art. 452-A, §6º da CLT",
+        "Art. 18, §1º da Lei 8.036/90",
+        "Lei 7.998/90 — seguro-desemprego",
+        "Lei 13.467/2017"
+      ],
+      "ponte": null
+    }
+  ]
+}
