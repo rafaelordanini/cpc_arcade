@@ -40,7 +40,7 @@ export default {
         if (dados.email_verified) return json({ ok: true, jaConfirmado: true }, 200, cors);
         if (!(await esperouOBastante(env, `conf:${dados.sub}`))) return json({ erro: 'espere' }, 429, cors);
         const codigo = await pedirCodigo(env, 'VERIFY_EMAIL', dados.email);
-        const link = linkDaAcao(env, 'verifyEmail', codigo);
+        const link = linkDaAcao(env, 'verifyEmail', codigo, origem);
         await enviar(env, dados.email, confirmacao({ link, imagens: imagens(url) }));
         return json({ ok: true }, 200, cors);
       }
@@ -58,7 +58,7 @@ export default {
             throw e;
           });
           if (codigo) {
-            const link = linkDaAcao(env, 'resetPassword', codigo);
+            const link = linkDaAcao(env, 'resetPassword', codigo, origem);
             await enviar(env, email, novaSenha({ link, imagens: imagens(url) }));
           }
         }
@@ -80,8 +80,14 @@ function imagens(url) {
   return `${url.origin}`;          // as imagens ficam no próprio Worker (pasta publico)
 }
 
-function linkDaAcao(env, modo, codigo) {
-  const base = (env.SITE || 'https://jurisplay.com.br').replace(/\/$/, '');
+const PREVIA_VERCEL = /^https:\/\/cpc-arcade-[a-z0-9-]+-rafael-ordaninis-projects\.vercel\.app$/;
+
+function linkDaAcao(env, modo, codigo, origem) {
+  // Pedido feito numa prévia da Vercel: o link volta para a própria prévia,
+  // assim dá para testar tudo antes de publicar. No resto, vai para o site oficial.
+  const base = PREVIA_VERCEL.test(origem || '')
+    ? origem
+    : (env.SITE || 'https://jurisplay.com.br').replace(/\/$/, '');
   return `${base}/acao.html?mode=${modo}&oobCode=${encodeURIComponent(codigo)}`;
 }
 
@@ -90,7 +96,7 @@ function origemPermitida(origem, env) {
   const lista = String(env.ORIGENS || '').split(',').map((s) => s.trim()).filter(Boolean);
   if (lista.includes(origem)) return true;
   // Prévias da Vercel deste projeto.
-  return /^https:\/\/cpc-arcade-[a-z0-9-]+-rafael-ordaninis-projects\.vercel\.app$/.test(origem);
+  return PREVIA_VERCEL.test(origem);
 }
 
 function cabecalhosCors(origem, env) {
