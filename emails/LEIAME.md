@@ -37,3 +37,8 @@ o jogo usa os e-mails simples do Firebase, então nada quebra.
   (veja o fim do `wrangler.toml`).
 - O pedido de nova senha responde igual exista a conta ou não.
 - Só o site, as prévias da Vercel deste projeto e o app podem pedir e-mails (`ORIGENS`).
+
+## Ramo do build
+
+Até o rascunho entrar no main, o Worker é publicado a partir do ramo `claude/login-firebase`
+(Cloudflare: Settings, Build, Branch control). Depois do merge, volte a branch para `main`.
