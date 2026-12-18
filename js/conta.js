@@ -50,7 +50,7 @@ const chaveDoCaso = (arquivo) => String(arquivo).replace(/[^a-zA-Z0-9_-]/g, '_')
 const ERROS = {
   'auth/invalid-email': 'Esse e-mail não parece válido.',
   'auth/missing-password': 'Digite a senha.',
-  'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.',
+  'auth/weak-password': 'A senha precisa ter pelo menos 8 caracteres.',
   'auth/email-already-in-use': 'Já existe uma conta com esse e-mail. Use ENTRAR.',
   'auth/invalid-credential': 'E-mail ou senha incorretos.',
   'auth/wrong-password': 'E-mail ou senha incorretos.',
@@ -65,15 +65,15 @@ const ERROS = {
 };
 const mensagemDeErro = (e) => ERROS[e && e.code] || 'Não deu certo. Tente de novo em instantes.';
 
-function aviso(texto, tipo = 'erro') {
-  const el = $('login-msg');
+function aviso(texto, tipo = 'erro', alvo = 'login-msg') {
+  const el = $(alvo);
   if (!el) return;
   el.textContent = texto || '';
   el.className = 'login-msg ' + (tipo === 'ok' ? 'login-msg-ok' : 'login-msg-erro');
 }
 
 function ocupado(sim) {
-  document.querySelectorAll('#s-login button').forEach((b) => { b.disabled = sim; });
+  document.querySelectorAll('#s-login button, #s-verificar button').forEach((b) => { b.disabled = sim; });
 }
 
 // ── Liga a conta só se o projeto do Firebase estiver configurado ───────
@@ -157,15 +157,60 @@ async function iniciar() {
     $('conta-bar').style.display = usuario ? 'block' : 'none';
   }
 
+  // Volta para o site depois de tocar no link do e-mail.
+  const linkDeVolta = () => ({ url: window.location.origin + window.location.pathname });
+
+  // Conta com senha só joga depois de confirmar o e-mail. Google já vem confirmado.
+  const precisaConfirmar = (u) => u && !u.emailVerified
+    && u.providerData.some((p) => p.providerId === 'password');
+
+  async function entrarNoJogo() {
+    aviso('');
+    await sincronizar();
+    mostrarConta();
+    window.showScreen('s-menu');
+    if (typeof window.updateManifestInfo === 'function') window.updateManifestInfo();
+  }
+
+  function pedirConfirmacao() {
+    $('verif-email').textContent = usuario.email;
+    aviso('', 'ok', 'verif-msg');
+    window.showScreen('s-verificar');
+  }
+
+  // Confere de novo, sem alarde, quando a pessoa volta para a aba.
+  async function conferirConfirmacao(silencioso) {
+    if (!usuario) return false;
+    await usuario.reload();
+    usuario = auth.currentUser;
+    if (usuario && usuario.emailVerified) {
+      await usuario.getIdToken(true); // o banco passa a ver o e-mail como confirmado
+      await entrarNoJogo();
+      return true;
+    }
+    if (!silencioso) aviso('Ainda não vimos a confirmação. Toque no link do e-mail e tente de novo.', 'erro', 'verif-msg');
+    return false;
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && precisaConfirmar(usuario)) {
+      conferirConfirmacao(true).catch(() => {});
+    }
+  });
+
+  let ultimoEnvio = 0;
+  async function enviarConfirmacao() {
+    await sendEmailVerification(usuario, linkDeVolta());
+    ultimoEnvio = Date.now();
+  }
+
   onAuthStateChanged(auth, async (u) => {
     usuario = u;
     ocupado(false);
-    if (u) {
+    if (u && precisaConfirmar(u)) {
       aviso('');
-      await sincronizar();
-      mostrarConta();
-      window.showScreen('s-menu');
-      if (typeof window.updateManifestInfo === 'function') window.updateManifestInfo();
+      pedirConfirmacao();
+    } else if (u) {
+      await entrarNoJogo();
     } else {
       progresso = lerLocal();
       mostrarConta();
@@ -194,8 +239,34 @@ async function iniciar() {
 
     criarConta: () => acao(async () => {
       const { email, senha } = credenciais();
+      const caixa = $('login-confirma-box');
+      if (caixa.style.display === 'none') {
+        caixa.style.display = 'block';
+        $('login-senha').setAttribute('autocomplete', 'new-password');
+        $('login-senha2').focus();
+        aviso('Repita a senha e toque em CRIAR CONTA de novo.', 'ok');
+        return;
+      }
+      if (!email) { aviso('Digite seu e-mail.'); return; }
+      if (senha.length < 8) { aviso('A senha precisa ter pelo menos 8 caracteres.'); return; }
+      if (senha !== $('login-senha2').value) { aviso('As duas senhas não são iguais.'); return; }
       const cred = await createUserWithEmailAndPassword(auth, email, senha);
-      try { await sendEmailVerification(cred.user); } catch (e) { /* não impede o jogo */ }
+      usuario = cred.user;
+      try { await enviarConfirmacao(); } catch (e) { console.warn('[CONTA] e-mail de confirmação não enviado', e); }
+      pedirConfirmacao();
+    }),
+
+    jaConfirmei: () => acao(async () => {
+      try { await conferirConfirmacao(false); } catch (e) { aviso(mensagemDeErro(e), 'erro', 'verif-msg'); }
+    }),
+
+    reenviar: () => acao(async () => {
+      const espera = Math.ceil((60000 - (Date.now() - ultimoEnvio)) / 1000);
+      if (espera > 0) { aviso(`Espere ${espera} segundos para pedir outro e-mail.`, 'erro', 'verif-msg'); return; }
+      try {
+        await enviarConfirmacao();
+        aviso('Enviamos um novo link. Pode levar alguns minutos.', 'ok', 'verif-msg');
+      } catch (e) { aviso(mensagemDeErro(e), 'erro', 'verif-msg'); }
     }),
 
     entrarComGoogle: () => acao(async () => {
@@ -212,7 +283,7 @@ async function iniciar() {
     esqueciSenha: () => acao(async () => {
       const { email } = credenciais();
       if (!email) { aviso('Digite seu e-mail acima e toque em ESQUECI A SENHA.'); return; }
-      await sendPasswordResetEmail(auth, email);
+      await sendPasswordResetEmail(auth, email, linkDeVolta());
       aviso('Se houver uma conta com esse e-mail, enviamos um link para criar uma nova senha.', 'ok');
     }),
 

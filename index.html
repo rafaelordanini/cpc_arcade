@@ -387,6 +387,10 @@ body{animation:flicker 10s infinite}
       <input id="login-email" class="login-field" type="email" autocomplete="email" inputmode="email">
       <label class="login-lbl" for="login-senha">SENHA</label>
       <input id="login-senha" class="login-field" type="password" autocomplete="current-password">
+      <div id="login-confirma-box" style="display:none">
+        <label class="login-lbl" for="login-senha2">REPITA A SENHA</label>
+        <input id="login-senha2" class="login-field" type="password" autocomplete="new-password">
+      </div>
       <div class="action-row">
         <button class="btn-px btn-green" onclick="JurisConta.entrar()">► ENTRAR</button>
         <button class="btn-px btn-cyan" onclick="JurisConta.criarConta()">+ CRIAR CONTA</button>
@@ -398,6 +402,26 @@ body{animation:flicker 10s infinite}
         <button class="login-link" onclick="JurisConta.esqueciSenha()">ESQUECI A SENHA</button>
       </div>
       <div id="login-msg" class="login-msg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- ════ CONFIRMAR E-MAIL ══════════════════════════ -->
+  <div id="s-verificar" class="screen">
+    <div class="pbox pbox-yellow" style="text-align:center;padding:24px">
+      <span class="logo-l1">⚖ GAMIFICANDO ⚖</span>
+      <span class="logo-l2">O ENSINO DO DIREITO</span>
+    </div>
+    <div class="pbox pbox-green" style="text-align:center">
+      <div class="login-lbl">CONFIRME SEU E-MAIL</div>
+      <div class="login-msg" style="color:var(--text,#fff)">Enviamos um link para <b id="verif-email"></b>.<br>Abra o e-mail, toque no link e volte aqui. Se não achar, olhe no spam.</div>
+      <div class="action-row">
+        <button class="btn-px btn-green" onclick="JurisConta.jaConfirmei()">✓ JÁ CONFIRMEI</button>
+        <button class="btn-px btn-cyan" onclick="JurisConta.reenviar()">↻ REENVIAR E-MAIL</button>
+      </div>
+      <div style="text-align:center">
+        <button class="login-link" onclick="JurisConta.sair()">USAR OUTRO E-MAIL</button>
+      </div>
+      <div id="verif-msg" class="login-msg" role="status" aria-live="polite"></div>
     </div>
   </div>
 
