@@ -1,12 +1,12 @@
 // Configuração pública do app web do Firebase (projeto Jurisplay).
 // Estes valores NÃO são senhas: o Firebase foi feito para que fiquem no site.
-// Copie-os do Console do Firebase > Configurações do projeto > Seus apps > App da Web.
-// Enquanto apiKey estiver vazio, o login fica desligado e o jogo funciona como hoje.
+// Quem protege os dados são as regras do Firestore (firestore.rules).
+// Para desligar o login, deixe apiKey vazio: o jogo volta a funcionar como antes.
 export const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: "",
+  apiKey: "AIzaSyDLfwWsoUbq-lVpodfIIYFe_u9TEE79Mps",
+  authDomain: "jurisplay-f86f0.firebaseapp.com",
+  projectId: "jurisplay-f86f0",
+  storageBucket: "jurisplay-f86f0.firebasestorage.app",
+  messagingSenderId: "544121560102",
+  appId: "1:544121560102:web:537f62a20bf8eeb74f1ae7",
 };
