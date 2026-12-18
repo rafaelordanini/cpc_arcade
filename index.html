@@ -354,12 +354,49 @@ body{animation:flicker 10s infinite}
    ========================================= */
 
   
+
+/* ── CONTA / LOGIN ───────────────────────────────── */
+.login-field{display:block;width:100%;font-family:var(--body);font-size:22px;background:#000;
+  color:var(--white);border:2px solid var(--cyan);padding:10px 12px;margin:6px 0 14px;outline:none}
+.login-field:focus{border-color:var(--yellow)}
+.login-lbl{font-family:var(--ui);font-size:8px;color:var(--cyan);letter-spacing:2px}
+.login-msg{font-family:var(--body);font-size:20px;min-height:28px;margin-top:10px;line-height:1.4}
+.login-msg-erro{color:var(--red)}
+.login-msg-ok{color:var(--green)}
+.login-link{background:none;border:none;font-family:var(--ui);font-size:8px;color:var(--muted);
+  cursor:pointer;letter-spacing:1px;margin-top:14px;text-decoration:underline}
+.login-link:hover{color:var(--yellow)}
+#conta-bar{display:none;font-family:var(--body);font-size:18px;color:var(--muted);text-align:center;margin-top:10px}
+#conta-bar .login-link{margin:6px 8px 0}
 </style>
 </head>
 
 <body>
 <div id="screen-flash"></div>
 <div class="wrap">
+
+
+  <!-- ════ LOGIN ═══════════════════════════════════ -->
+  <div id="s-login" class="screen">
+    <div class="pbox pbox-yellow" style="text-align:center;padding:24px">
+      <span class="logo-l1">⚖ GAMIFICANDO ⚖</span>
+      <span class="logo-l2">O ENSINO DO DIREITO</span>
+    </div>
+    <div class="pbox pbox-green">
+      <label class="login-lbl" for="login-email">E-MAIL</label>
+      <input id="login-email" class="login-field" type="email" autocomplete="email" inputmode="email">
+      <label class="login-lbl" for="login-senha">SENHA</label>
+      <input id="login-senha" class="login-field" type="password" autocomplete="current-password">
+      <div class="action-row">
+        <button class="btn-px btn-green" onclick="JurisConta.entrar()">► ENTRAR</button>
+        <button class="btn-px btn-cyan" onclick="JurisConta.criarConta()">+ CRIAR CONTA</button>
+      </div>
+      <div style="text-align:center">
+        <button class="login-link" onclick="JurisConta.esqueciSenha()">ESQUECI A SENHA</button>
+      </div>
+      <div id="login-msg" class="login-msg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
 
   <!-- ════ MENU ════════════════════════════════════ -->
   <div id="s-menu" class="screen active">
@@ -373,6 +410,11 @@ body{animation:flicker 10s infinite}
         </div>
       </div>
       <div class="hi-score-lbl">HI-SCORE: <span id="hi-val">000</span></div>
+      <div id="conta-bar">
+        <span id="conta-email"></span> · <span id="conta-jogados"></span><br>
+        <button class="login-link" onclick="JurisConta.sair()">SAIR</button>
+        <button class="login-link" onclick="JurisConta.excluirConta()">EXCLUIR CONTA</button>
+      </div>
     </div>
 
     
@@ -724,6 +766,14 @@ const SafeStorage = {
   set(k,v)      { try { localStorage.setItem(k,String(v));   } catch(e) { this._m[k]=String(v);  } },
 };
 let hiScore = parseInt(SafeStorage.get('tdp_hi','0'));
+
+// Recebe o progresso salvo na conta (js/conta.js) e atualiza o placar.
+function aplicarProgresso(p) {
+  hiScore = parseInt(p && p.hiScore, 10) || 0;
+  SafeStorage.set('tdp_hi', hiScore);
+  const el = document.getElementById('hi-val');
+  if (el) el.textContent = String(hiScore).padStart(3,'0');
+}
 
 /* ═══════════════════════════════════════════════════════
    INIT
@@ -1239,6 +1289,7 @@ function renderResult() {
     SafeStorage.set('tdp_hi', hiScore);
     document.getElementById('hi-val').textContent = String(hiScore).padStart(3,'0');
   }
+  if (window.JurisConta) window.JurisConta.registrarResultado(currentFile, pct, GS.score);
 
   let medal, title, msg, plaintiffState, judgeState;
   if (pct >= 100) {
@@ -1411,6 +1462,7 @@ function updateFilterCount() {
  
   
 </script>
+<script type="module" src="js/conta.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 
 <style>
