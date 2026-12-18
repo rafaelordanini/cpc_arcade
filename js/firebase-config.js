@@ -13,4 +13,4 @@ export const firebaseConfig = {
 
 // Endereço do servidor que envia os e-mails com a arte do Jurisplay (pasta emails/).
 // Vazio: o jogo usa os e-mails simples do próprio Firebase.
-export const emailApi = "";
+export const emailApi = "https://jurisplay-emails.rafaelordanini.workers.dev";
