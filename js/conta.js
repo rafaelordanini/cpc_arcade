@@ -57,6 +57,11 @@ const ERROS = {
   'auth/user-not-found': 'E-mail ou senha incorretos.',
   'auth/too-many-requests': 'Muitas tentativas. Espere alguns minutos e tente de novo.',
   'auth/network-request-failed': 'Sem conexão. Verifique a internet e tente de novo.',
+  'auth/popup-closed-by-user': 'A janela do Google foi fechada antes de terminar.',
+  'auth/cancelled-popup-request': 'A janela do Google foi fechada antes de terminar.',
+  'auth/account-exists-with-different-credential': 'Esse e-mail já tem conta com senha. Entre com e-mail e senha.',
+  'auth/unauthorized-domain': 'O login com Google ainda não está liberado neste endereço.',
+  'auth/operation-not-allowed': 'O login com Google ainda não está ligado.',
 };
 const mensagemDeErro = (e) => ERROS[e && e.code] || 'Não deu certo. Tente de novo em instantes.';
 
@@ -97,12 +102,18 @@ async function iniciar() {
     getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
     sendPasswordResetEmail, sendEmailVerification, signOut, deleteUser,
     EmailAuthProvider, reauthenticateWithCredential,
+    GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
+    reauthenticateWithPopup,
   } = authMod;
   const { getFirestore, doc, getDoc, setDoc, deleteDoc, serverTimestamp } = fsMod;
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   auth.useDeviceLanguage();
+  const google = new GoogleAuthProvider();
+  google.setCustomParameters({ prompt: 'select_account' });
+  // Se o login com Google voltou por redirecionamento, mostra um erro, se houver.
+  getRedirectResult(auth).catch((e) => aviso(mensagemDeErro(e)));
   const db = getFirestore(app);
 
   let usuario = null;
@@ -187,6 +198,17 @@ async function iniciar() {
       try { await sendEmailVerification(cred.user); } catch (e) { /* não impede o jogo */ }
     }),
 
+    entrarComGoogle: () => acao(async () => {
+      try {
+        await signInWithPopup(auth, google);
+      } catch (e) {
+        // Navegadores que bloqueiam janelas: vai e volta pela mesma aba.
+        if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) {
+          await signInWithRedirect(auth, google);
+        } else { throw e; }
+      }
+    }),
+
     esqueciSenha: () => acao(async () => {
       const { email } = credenciais();
       if (!email) { aviso('Digite seu e-mail acima e toque em ESQUECI A SENHA.'); return; }
@@ -208,7 +230,14 @@ async function iniciar() {
         await deleteDoc(refDoUsuario());
         await deleteUser(usuario);
       } catch (e) {
-        if (e && e.code === 'auth/requires-recent-login') {
+        const comGoogle = usuario.providerData.some((p) => p.providerId === 'google.com');
+        if (e && e.code === 'auth/requires-recent-login' && comGoogle) {
+          try {
+            await reauthenticateWithPopup(usuario, google);
+            await deleteDoc(refDoUsuario());
+            await deleteUser(usuario);
+          } catch (e2) { window.alert(mensagemDeErro(e2)); return; }
+        } else if (e && e.code === 'auth/requires-recent-login') {
           const senha = window.prompt('Por segurança, digite sua senha para confirmar a exclusão:');
           if (!senha) return;
           try {
