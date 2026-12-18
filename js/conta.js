@@ -1,7 +1,7 @@
 // Conta do jogador: login por e-mail e senha (Firebase Authentication)
 // e progresso sincronizado entre site e app (Firestore).
 // Se js/firebase-config.js estiver vazio, nada disso liga e o jogo funciona como antes.
-import { firebaseConfig } from './firebase-config.js';
+import { firebaseConfig, emailApi } from './firebase-config.js';
 
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.1';
 const CHAVE_LOCAL = 'jp_progresso';
@@ -198,8 +198,24 @@ async function iniciar() {
   });
 
   let ultimoEnvio = 0;
+  // Pede um e-mail com a arte do Jurisplay ao nosso servidor de e-mails (pasta emails/).
+  // Se ele não estiver ligado ou falhar, usa o e-mail simples do Firebase.
+  async function pedirEmail(caminho, opcoes) {
+    if (!emailApi) return false;
+    try {
+      const r = await fetch(`${emailApi.replace(/\/$/, '')}/${caminho}`, { method: 'POST', ...opcoes });
+      if (r.status === 429) throw { code: 'auth/too-many-requests' };
+      return r.ok;
+    } catch (e) {
+      if (e && e.code) throw e;
+      return false;
+    }
+  }
+
   async function enviarConfirmacao() {
-    await sendEmailVerification(usuario, linkDeVolta());
+    const token = await usuario.getIdToken();
+    const enviado = await pedirEmail('confirmacao', { headers: { Authorization: `Bearer ${token}` } });
+    if (!enviado) await sendEmailVerification(usuario, linkDeVolta());
     ultimoEnvio = Date.now();
   }
 
@@ -283,7 +299,11 @@ async function iniciar() {
     esqueciSenha: () => acao(async () => {
       const { email } = credenciais();
       if (!email) { aviso('Digite seu e-mail acima e toque em ESQUECI A SENHA.'); return; }
-      await sendPasswordResetEmail(auth, email, linkDeVolta());
+      const enviado = await pedirEmail('nova-senha', {
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      if (!enviado) await sendPasswordResetEmail(auth, email, linkDeVolta());
       aviso('Se houver uma conta com esse e-mail, enviamos um link para criar uma nova senha.', 'ok');
     }),
 

@@ -1,0 +1,24 @@
+# Worker do Cloudflare que envia os e-mails do Jurisplay pela Resend.
+# Os segredos (RESEND_API_KEY e FIREBASE_SERVICE_ACCOUNT) entram pelo painel
+# do Cloudflare ou por "npx wrangler secret put", nunca neste arquivo.
+name = "jurisplay-emails"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# As imagens dos e-mails (topo.jpg e balanca.png) ficam no próprio Worker.
+[assets]
+directory = "./publico"
+
+[vars]
+PROJECT_ID = "jurisplay-f86f0"
+REMETENTE = "Jurisplay <nao-responda@jurisplay.com.br>"
+# Página que recebe os links dos e-mails. Para testar numa prévia, troque pelo endereço dela.
+SITE = "https://jurisplay.com.br"
+# Sites que podem pedir e-mails (as prévias da Vercel deste projeto já entram sozinhas).
+ORIGENS = "https://jurisplay.com.br,https://www.jurisplay.com.br,https://cpc-arcade.vercel.app,capacitor://localhost,https://localhost,http://localhost:5173"
+
+# Opcional: limite contra abuso compartilhado entre servidores.
+# Crie um KV chamado LIMITES no Cloudflare e tire o "#" das linhas abaixo com o id dele.
+# [[kv_namespaces]]
+# binding = "LIMITES"
+# id = "COLOQUE_O_ID_AQUI"

@@ -10,3 +10,7 @@ export const firebaseConfig = {
   messagingSenderId: "544121560102",
   appId: "1:544121560102:web:537f62a20bf8eeb74f1ae7",
 };
+
+// Endereço do servidor que envia os e-mails com a arte do Jurisplay (pasta emails/).
+// Vazio: o jogo usa os e-mails simples do próprio Firebase.
+export const emailApi = "";

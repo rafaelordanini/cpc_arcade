@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Jurisplay: sua conta</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#00ff41;--yellow:#ffff00;--cyan:#00ffff;--red:#ff4444;--white:#f0f0e8;--muted:#888;--panel:#05050f;
+  --ui:'Press Start 2P',monospace;--body:'VT323',monospace}
+body{background:#000;color:var(--green);font-family:var(--ui);min-height:100vh;line-height:1.8}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent 0,transparent 3px,rgba(0,0,0,.15) 3px,rgba(0,0,0,.15) 4px)}
+.wrap{max-width:560px;margin:0 auto;padding:28px 14px 64px}
+.logo{text-align:center;margin-bottom:22px}
+.logo img{width:64px;height:64px;display:block;margin:0 auto 10px}
+.logo b{display:block;font-size:18px;color:var(--yellow);letter-spacing:2px}
+.logo small{display:block;font-size:8px;color:var(--cyan);margin-top:6px}
+.pbox{border:3px solid var(--green);padding:22px 20px;background:var(--panel);box-shadow:0 0 12px rgba(0,255,65,.16)}
+.rot{font-size:9px;color:var(--green);letter-spacing:2px;margin-bottom:12px}
+h1{font-size:15px;color:var(--yellow);font-weight:normal;line-height:1.6;margin-bottom:14px}
+p{font-family:var(--body);font-size:22px;color:var(--white);line-height:1.4;margin-bottom:12px}
+label{font-size:8px;color:var(--cyan);letter-spacing:2px}
+input{display:block;width:100%;font-family:var(--body);font-size:22px;background:#000;color:var(--white);
+  border:2px solid var(--cyan);padding:10px 12px;margin:6px 0 14px;outline:none}
+input:focus{border-color:var(--yellow)}
+.btn{display:inline-block;font-family:var(--ui);font-size:10px;background:transparent;border:2px solid var(--green);
+  color:var(--green);padding:13px 18px;cursor:pointer;letter-spacing:1px;text-decoration:none;
+  box-shadow:3px 3px 0 rgba(0,255,65,.28)}
+.btn:hover{background:var(--green);color:#000}
+.btn:disabled{opacity:.5;cursor:wait}
+.msg{font-family:var(--body);font-size:20px;min-height:28px;margin-top:12px;color:var(--red)}
+.oculto{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">
+    <img src="/favicon.png" alt="">
+    <b>JURISPLAY</b>
+    <small>GAMIFICANDO O ENSINO DO DIREITO</small>
+  </div>
+
+  <div class="pbox">
+    <div id="carregando"><div class="rot">&#9654; AGUARDE</div><p>Conferindo o seu link...</p></div>
+
+    <div id="confirmado" class="oculto">
+      <div class="rot">&#9654; NOVO JOGADOR</div>
+      <h1>E-MAIL CONFIRMADO!</h1>
+      <p>Tudo certo. Se o jogo estiver aberto em outra aba ou no app, ele já libera a sua conta. Se não, toque abaixo.</p>
+      <a class="btn" href="/">JOGAR AGORA &#9654;</a>
+    </div>
+
+    <form id="senha" class="oculto" autocomplete="on">
+      <div class="rot">&#9654; CONTINUAR JOGO</div>
+      <h1>NOVA SENHA</h1>
+      <p>Para a conta <b id="senha-email"></b>.</p>
+      <input type="email" id="usuario" autocomplete="username" class="oculto" readonly>
+      <label for="nova1">NOVA SENHA (8 OU MAIS)</label>
+      <input id="nova1" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="nova2">REPITA A SENHA</label>
+      <input id="nova2" type="password" autocomplete="new-password" minlength="8" required>
+      <button class="btn" type="submit" id="salvar">SALVAR SENHA &#9654;</button>
+      <div class="msg" id="senha-msg"></div>
+    </form>
+
+    <div id="senha-ok" class="oculto">
+      <div class="rot">&#9654; CONTINUAR JOGO</div>
+      <h1>SENHA TROCADA!</h1>
+      <p>Agora é só entrar no jogo com o seu e-mail e a nova senha.</p>
+      <a class="btn" href="/">ENTRAR &#9654;</a>
+    </div>
+
+    <div id="problema" class="oculto">
+      <div class="rot" style="color:var(--red)">&#9654; GAME OVER</div>
+      <h1 id="problema-titulo">LINK INVÁLIDO</h1>
+      <p id="problema-texto">Este link expirou ou já foi usado. Peça um novo dentro do jogo.</p>
+      <a class="btn" href="/">VOLTAR AO JOGO &#9654;</a>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { firebaseConfig } from './js/firebase-config.js';
+const SDK = 'https://www.gstatic.com/firebasejs/13.5.1';
+const $ = (id) => document.getElementById(id);
+const mostrar = (id) => {
+  for (const s of ['carregando', 'confirmado', 'senha', 'senha-ok', 'problema']) $(s).classList.add('oculto');
+  $(id).classList.remove('oculto');
+};
+const problema = (titulo, texto) => {
+  if (titulo) $('problema-titulo').textContent = titulo;
+  if (texto) $('problema-texto').textContent = texto;
+  mostrar('problema');
+};
+const MENSAGENS = {
+  'auth/expired-action-code': 'Este link expirou. Peça um novo dentro do jogo.',
+  'auth/invalid-action-code': 'Este link já foi usado ou está incompleto. Peça um novo dentro do jogo.',
+  'auth/user-disabled': 'Esta conta está desativada.',
+  'auth/user-not-found': 'Não achamos esta conta. Ela pode ter sido excluída.',
+  'auth/weak-password': 'Essa senha é fraca. Use 8 ou mais caracteres.',
+  'auth/network-request-failed': 'Sem conexão com a internet. Tente de novo.',
+};
+const explicar = (e) => MENSAGENS[e && e.code] || 'Algo deu errado. Tente de novo em instantes.';
+
+const q = new URLSearchParams(location.search);
+const modo = q.get('mode');
+const codigo = q.get('oobCode');
+
+try {
+  if (!firebaseConfig.apiKey || !codigo) throw { code: 'auth/invalid-action-code' };
+  const [{ initializeApp }, authMod] = await Promise.all([
+    import(`${SDK}/firebase-app.js`), import(`${SDK}/firebase-auth.js`),
+  ]);
+  const { getAuth, applyActionCode, verifyPasswordResetCode, confirmPasswordReset } = authMod;
+  const auth = getAuth(initializeApp(firebaseConfig));
+  auth.languageCode = 'pt-BR';
+
+  if (modo === 'verifyEmail') {
+    await applyActionCode(auth, codigo);
+    mostrar('confirmado');
+  } else if (modo === 'resetPassword') {
+    const email = await verifyPasswordResetCode(auth, codigo);
+    $('senha-email').textContent = email;
+    $('usuario').value = email;
+    mostrar('senha');
+    $('senha').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const s1 = $('nova1').value, s2 = $('nova2').value;
+      $('senha-msg').textContent = '';
+      if (s1.length < 8) { $('senha-msg').textContent = 'Use 8 ou mais caracteres.'; return; }
+      if (s1 !== s2) { $('senha-msg').textContent = 'As duas senhas não são iguais.'; return; }
+      $('salvar').disabled = true;
+      try {
+        await confirmPasswordReset(auth, codigo, s1);
+        mostrar('senha-ok');
+      } catch (e) {
+        $('senha-msg').textContent = explicar(e);
+      } finally {
+        $('salvar').disabled = false;
+      }
+    });
+  } else {
+    problema('LINK INVÁLIDO', 'Este link não é de uma ação do Jurisplay.');
+  }
+} catch (e) {
+  problema(null, explicar(e));
+}
+</script>
+</body>
+</html>
