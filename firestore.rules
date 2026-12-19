@@ -1,0 +1,28 @@
+rules_version = '2';
+// Regras do banco do Jurisplay (Firestore).
+// Cada pessoa lê e grava só o próprio documento em usuarios/{uid}.
+// O campo "assinatura" só pode ser gravado pelo servidor (Admin SDK),
+// nunca pelo navegador ou pelo app.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /usuarios/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+
+      // Gravar exige e-mail confirmado (contas do Google já vêm confirmadas).
+      allow create: if request.auth != null && request.auth.uid == uid
+                    && request.auth.token.email_verified == true
+                    && !('assinatura' in request.resource.data)
+                    && request.resource.data.keys().hasOnly(['hiScore', 'jogados', 'atualizadoEm']);
+
+      allow update: if request.auth != null && request.auth.uid == uid
+                    && request.auth.token.email_verified == true
+                    && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['assinatura'])
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hiScore', 'jogados', 'atualizadoEm']);
+    }
+
+    // Todo o resto fica fechado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

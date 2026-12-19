@@ -1,6 +1,6 @@
 {
   "versao": "2.0.0",
-  "totalCasos": 37,
+  "totalCasos": 57,
   "areas": [
     {
       "id": "direito_consumidor",
@@ -65,7 +65,17 @@
       "icone": "💰",
       "cor": "#FF9800",
       "casos": [
-        "direito_tributario/tributario_001.json"
+        "direito_tributario/tributario_001.json",
+        "direito_tributario/tributario_002.json",
+        "direito_tributario/tributario_003.json",
+        "direito_tributario/tributario_004.json",
+        "direito_tributario/tributario_005.json",
+        "direito_tributario/tributario_006.json",
+        "direito_tributario/tributario_007.json",
+        "direito_tributario/tributario_008.json",
+        "direito_tributario/tributario_009.json",
+        "direito_tributario/tributario_010.json",
+        "direito_tributario/tributario_011.json"
       ]
     },
     {
