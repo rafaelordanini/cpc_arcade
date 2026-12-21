@@ -45,6 +45,51 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', trocarPixel);
   else trocarPixel();
 
+
+  // ── Faixa de áreas: arrastar para o lado (dedo ou mouse) ──
+  function faixaDeAreas() {
+    const f = document.getElementById('area-filter-buttons');
+    if (!f || f.dataset.pronta) return;
+    f.dataset.pronta = '1';
+    const dica = document.querySelector('.jp-areas-dica');
+    function sombras() {
+      const max = f.scrollWidth - f.clientWidth;
+      f.classList.toggle('mais-esq', f.scrollLeft > 4);
+      f.classList.toggle('mais-dir', f.scrollLeft < max - 4);
+      if (dica) dica.style.visibility = max > 4 ? 'visible' : 'hidden';
+    }
+    f.addEventListener('scroll', sombras, { passive: true });
+    window.addEventListener('resize', sombras);
+    sombras();
+    // Mouse: segurar e arrastar. No celular o dedo já rola sozinho.
+    let x0 = 0, s0 = 0, ativo = false, moveu = false;
+    f.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      ativo = true; moveu = false; x0 = e.clientX; s0 = f.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!ativo) return;
+      const dx = e.clientX - x0;
+      if (Math.abs(dx) > 5) { moveu = true; f.classList.add('arrastando'); }
+      if (moveu) f.scrollLeft = s0 - dx;
+    });
+    window.addEventListener('pointerup', () => { ativo = false; f.classList.remove('arrastando'); });
+    // Depois de arrastar, o soltar do mouse não conta como toque na área.
+    f.addEventListener('click', (e) => { if (moveu) { e.stopPropagation(); e.preventDefault(); moveu = false; } }, true);
+    // Roda do mouse também rola para o lado.
+    f.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { f.scrollLeft += e.deltaY; e.preventDefault(); }
+    }, { passive: false });
+    // A área escolhida fica à vista.
+    f.addEventListener('click', (e) => {
+      const b = e.target.closest('.filter-btn');
+      if (b) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', faixaDeAreas);
+  else faixaDeAreas();
+  document.addEventListener('click', () => setTimeout(() => { const f = document.getElementById('area-filter-buttons'); if (f) f.dispatchEvent(new Event('scroll')); }, 50));
+
   if (!window.JurisTeste) return;
 
   // ── Modo de teste: faixa de aviso e troca de paleta ──

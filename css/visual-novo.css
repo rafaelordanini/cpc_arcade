@@ -153,3 +153,14 @@ b,strong{font-weight:800}
   font:inherit;font-weight:800;font-size:16px;cursor:pointer}
 #paywall .aviso{font-size:12px;color:var(--muted);margin-top:10px}
 #paywall .fechar{background:none;border:none;color:var(--muted);font:inherit;font-weight:700;margin-top:8px;cursor:pointer}
+
+/* faixa de áreas: arrasta para o lado, com sombra indicando que há mais */
+#area-filter-buttons{cursor:grab;user-select:none;-webkit-user-select:none;scroll-snap-type:x proximity;
+  touch-action:pan-x;overscroll-behavior-x:contain;padding-right:24px}
+#area-filter-buttons.arrastando{cursor:grabbing;scroll-snap-type:none}
+#area-filter-buttons .filter-btn{scroll-snap-align:start}
+#area-filter-buttons.mais-dir{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+#area-filter-buttons.mais-esq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%);mask-image:linear-gradient(90deg,transparent,#000 20%)}
+#area-filter-buttons.mais-esq.mais-dir{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.jp-areas-topo{display:flex;justify-content:space-between;align-items:baseline}
+.jp-areas-dica{font-size:12px;color:var(--muted);font-weight:700}
