@@ -1239,7 +1239,7 @@ function pick(sel) {
 
   const nextBtn = isLastPhase
     ? `<button class="btn-px btn-green" onclick="renderResult()">Ver resultado</button>`
-    : `<button class="btn-px btn-yellow" onclick="nextPhase()">Próxima fase</button>`;
+    : `<button class="btn-px btn-green" onclick="nextPhase()">Próxima fase</button>`;
 
   const bridgeHTML = (!isLastPhase && p.bridge) ? `
     <div class="bridge-panel">
@@ -1397,7 +1397,7 @@ function renderResult() {
 
       <div class="action-row">
         ${nextAvailable
-          ? `<button class="btn-px btn-yellow" onclick="openCase()" style="font-size:14px">Próximo caso</button>`
+          ? `<button class="btn-px btn-green" onclick="openCase()" style="font-size:14px">Próximo caso</button>`
           : ''}
         <button class="btn-px btn-green" onclick="loadCase(currentFile)" style="font-size:14px">
           🔄 REVER CASO
