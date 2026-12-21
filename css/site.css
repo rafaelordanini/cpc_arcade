@@ -114,5 +114,15 @@ details p{color:var(--txt-2);margin-top:8px}
 .carreira .rosto{width:72px;height:72px;flex:0 0 auto}
 .carreira h3{font-weight:900;font-size:18px;margin-bottom:2px}
 .carreira p{color:var(--txt-2);font-size:15px}
-.carreiras .carreira:last-child{grid-column:1/-1;max-width:calc(50% - 7px);justify-self:center}
-@media (max-width:720px){.carreiras{grid-template-columns:1fr}.carreiras .carreira:last-child{max-width:none}}
+@media (max-width:720px){.carreiras{grid-template-columns:1fr}}
+
+/* faixa que roda com os cargos (ícones próprios, sem brasões oficiais) */
+.faixa-cargos{overflow:hidden;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);background:var(--panel);margin:8px 0 40px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.trilho{display:flex;width:max-content;animation:rolar 45s linear infinite}
+.faixa-cargos:hover .trilho{animation-play-state:paused}
+.grupo{display:flex}
+.cargo{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;font-weight:800;color:var(--txt);white-space:nowrap;font-size:16px}
+.cargo svg{width:30px;height:30px;padding:6px;border-radius:10px;background:var(--panel-2);fill:none;stroke:var(--destaque);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+@keyframes rolar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.trilho{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.grupo[aria-hidden]{display:none}}
