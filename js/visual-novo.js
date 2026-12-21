@@ -51,7 +51,7 @@
   const tema = () => document.documentElement.dataset.tema || 'clara';
   const faixa = document.createElement('div');
   faixa.id = 'teste-faixa';
-  faixa.innerHTML = '<span class="txt">Versão de teste · nada é cobrado</span>'
+  faixa.innerHTML = '<span class="txt">Teste · nada é cobrado</span>'
     + '<span>Paleta:</span><button type="button" data-t="clara">Clara</button><button type="button" data-t="grafite">Grafite</button>'
     + '<button type="button" class="zerar">Recomeçar teste</button>';
   function marcarTema() { faixa.querySelectorAll('[data-t]').forEach((b) => b.classList.toggle('on', b.dataset.t === tema())); }

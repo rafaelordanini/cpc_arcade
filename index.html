@@ -808,6 +808,18 @@ applyAreaFilter();
   }
 })();
 
+// Os casos guardam títulos de seção em maiúsculas; na tela, mostramos em
+// letra normal, mantendo as siglas (STF, CDC, IRPJ...).
+const SIGLAS = new Set('STF STJ TST TSE TRF TJ CDC CPC CPP CTN CF CLT CC CP IRPJ ICMS ISS INSS IPTU IPVA ITBI ITCMD PIS COFINS CSLL MP MPF ONG HC MS ADI ADPF ADC LGPD ECA SUS OAB CNBB DIPJ RE RESP REsp'.split(' '));
+function suave(t) {
+  if (!t || t !== t.toUpperCase()) return t || '';
+  return t.split(/(\s*[·—|]\s*)/).map((parte, i) => {
+    if (i % 2) return parte;
+    const p = parte.split(/(\s+)/).map((w) => (SIGLAS.has(w.replace(/[^A-ZÀ-Ú]/gi, '')) || /\d/.test(w)) ? w : w.toLowerCase()).join('');
+    return p.charAt(0).toUpperCase() + p.slice(1);
+  }).join('');
+}
+
 function updateManifestInfo() {
   // Não mostra quantos casos existem. A oferta de assinatura só aparece
   // depois que a pessoa já jogou pelo menos um caso grátis.
@@ -940,7 +952,7 @@ function updateHUD() {
   const total = currentCase.phases.length;
   const pct   = Math.round((GS.phaseIdx + 1) / total * 100);  document.getElementById('hud-score').textContent = String(GS.score).padStart(3,'0');
   document.getElementById('hud-prog').style.width  = pct + '%';
-  document.getElementById('hud-txt').textContent   = `FASE ${GS.phaseIdx+1}/${total}`;
+  document.getElementById('hud-txt').textContent   = `Fase ${GS.phaseIdx+1} de ${total}`;
   document.getElementById('hud-hits').textContent  = `${GS.hits}/${GS.total}`;
 }
 function fade(fn) {
@@ -990,7 +1002,7 @@ function renderIntro() {
   const t = currentCase.phases.length;
   document.getElementById('hud-score').textContent = '000';
   document.getElementById('hud-prog').style.width  = '0%';
-  document.getElementById('hud-txt').textContent   = `0 / ${t} FASES`;
+  document.getElementById('hud-txt').textContent   = `${t} fases`;
   document.getElementById('hud-hits').textContent  = '0 / 0';
   // ──────────────────────────────────────────────────
 
@@ -1012,8 +1024,8 @@ function renderIntro() {
         </div>
       </div>
       <div class="case-icon-big">${c.icon}</div>
-      <div class="case-title-big">${c.title.toUpperCase()}</div>
-      <div class="case-area-tag">${c.area}</div>
+      <div class="case-title-big">${c.title}</div>
+      <div class="case-area-tag">${suave(c.area)}</div>
       <div class="parties-row" style="margin-top:14px">
         <div class="party-chip party-autora">
           <b>Parte autora</b><p>${c.plaintiff}</p>
@@ -1023,7 +1035,7 @@ function renderIntro() {
         </div>
       </div>
       <div style="margin-top:10px;font-family:var(--ui);font-size:12px;color:var(--muted);letter-spacing:0.2px">
-        ${c.phases.length} FASE${c.phases.length>1?'S':''} &nbsp;·&nbsp; ATÉ ${c.phases.length*10} PONTOS
+        ${c.phases.length} fase${c.phases.length>1?'s':''} &nbsp;·&nbsp; até ${c.phases.length*10} pontos
       </div>
     </div>
 
@@ -1094,7 +1106,7 @@ function shuffleArray(array) {
     return `${i > 0 ? `<div class="pt-connector ${line}"></div>` : ''}
       <div class="pt-step ${cls}">
         <div class="pt-dot">${dot}</div>
-        <div class="pt-lbl">${ph.stepLabel}</div>
+        <div class="pt-lbl">${suave(ph.stepLabel)}</div>
       </div>`;
   }).join('');
 
@@ -1137,12 +1149,12 @@ currentShuffledOpts = shuffleArray(optsWithMeta);
             <div id="jc-label" class="char-label" style="color:${charColor}">${charLabel}</div>
           </div>
           <div class="phase-badge" style="color:var(--yellow);border-color:rgba(255,255,0,.35)">
-            ${p.stepIcon} FASE ${p.step}/${c.phases.length}
+            Fase ${p.step} de ${c.phases.length}
           </div>
         </div>
         <div class="phase-info">
-          <div class="phase-case-lbl">${c.icon} ${c.title.toUpperCase()}</div>
-          <div class="phase-name-lbl">${p.stepLabel}</div>
+          <div class="phase-case-lbl">${c.icon} ${c.title}</div>
+          <div class="phase-name-lbl">${suave(p.stepLabel)}</div>
         </div>
       </div>
     </div>
@@ -1283,7 +1295,7 @@ function renderResult() {
   // ── forçar barra a 100% ao concluir o caso ────────
   const t = currentCase.phases.length;
   document.getElementById('hud-prog').style.width = '100%';
-  document.getElementById('hud-txt').textContent  = `${t} / ${t} FASES`;
+  document.getElementById('hud-txt').textContent  = `Caso concluído`;
   // ──────────────────────────────────────────────────
 
   const c    = currentCase;
@@ -1324,7 +1336,7 @@ function renderResult() {
       <div class="phase-result-row">
         <div style="width:9px;height:9px;background:${ok?'var(--green)':'var(--red)'};flex-shrink:0"></div>
         <span style="font-family:var(--ui);font-size:13px">${ph.stepIcon}</span>
-        <span style="color:var(--dim);flex:1">FASE ${i+1}: ${ph.stepLabel}</span>
+        <span style="color:var(--dim);flex:1">Fase ${i+1}: ${suave(ph.stepLabel)}</span>
         <span style="font-family:var(--ui);font-size:13px;color:${ok?'var(--green)':'var(--red)'}">
           ${ok?'+10':'+0'}
         </span>
@@ -1355,7 +1367,7 @@ function renderResult() {
         <div style="font-family:var(--body);font-size:16px;color:var(--dim);margin-bottom:14px">${msg}</div>
         <div class="score-box">
           <div class="score-big">${String(GS.score).padStart(3,'0')}</div>
-          <div class="score-lbl">PONTOS &nbsp;·&nbsp; ${GS.hits}/${GS.total} ACERTOS</div>
+          <div class="score-lbl">pontos &nbsp;·&nbsp; ${GS.hits} de ${GS.total} acertos</div>
         </div>
         ${isNewHi ? `
           <div style="font-family:var(--ui);font-size:12px;color:var(--orange);
