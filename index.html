@@ -546,6 +546,7 @@ body{animation:flicker 10s infinite}
   </div>
 </div>
 
+<script src="js/casos.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════
    PALETA GLOBAL
@@ -809,9 +810,7 @@ function aplicarProgresso(p) {
   renderCharacter(document.getElementById('menu-jc'), 'judge', 'neutral');
   document.getElementById('hi-val').textContent = String(hiScore).padStart(3,'0');
   try {
-    const res = await fetch(`${CASES_DIR}manifest.json?cb=${Date.now()}`, { cache:'no-store' });
-    if (!res.ok) throw new Error('manifest.json não encontrado');
-   const data = await res.json();
+   const data = await JurisCasos.indice();
 
 if (Array.isArray(data.areas)) {
   // ✅ Nova estrutura (sua atual)
@@ -889,9 +888,7 @@ async function loadCase(file) {
   showScreen('s-game');
   renderLoading(file);
   try {
-    const res = await fetch(CASES_DIR + file);
-    if (!res.ok) throw new Error(`Não encontrado: ${file}`);
-    currentCase = await res.json();
+    currentCase = await JurisCasos.caso(file);
 
     // ↓ normaliza JSONs em português → inglês (1 lugar, cobre todos os arquivos)
     if (currentCase.fases && !currentCase.phases) {
