@@ -54,6 +54,16 @@
   faixa.querySelector('button').onclick = () => window.JurisTesteZerar();
   document.body.prepend(faixa);
 
+  // ── Atalho de teste: ver o jogo sem entrar na conta ──
+  const login = document.getElementById('s-login');
+  if (login) {
+    const b = document.createElement('button');
+    b.id = 'teste-visitante'; b.type = 'button';
+    b.textContent = 'Testar sem entrar na conta';
+    b.onclick = () => { showScreen('s-menu'); try { updateManifestInfo(); } catch (e) { /* segue */ } };
+    (login.querySelector('.pbox:last-of-type') || login).appendChild(b);
+  }
+
   // ── Tela de assinatura ──
   const pw = document.createElement('div');
   pw.id = 'paywall';

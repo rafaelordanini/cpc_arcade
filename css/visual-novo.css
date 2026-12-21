@@ -80,3 +80,6 @@ body::after{display:none}
   font:inherit;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 #paywall .aviso{font-size:12px;color:var(--muted);margin-top:10px}
 #paywall .fechar{background:none;border:none;color:var(--muted);font:inherit;font-weight:700;margin-top:8px;cursor:pointer;text-decoration:underline}
+.login-field{background:#1F2350!important;color:var(--white)!important;border:2px solid #4A5199!important}
+.login-field:focus{border-color:var(--yellow)!important;outline:none}
+#teste-visitante{display:block;margin:14px auto 0;background:none;border:none;color:var(--yellow);font:inherit;font-weight:800;font-size:14px;text-decoration:underline;cursor:pointer}
