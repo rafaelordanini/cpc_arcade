@@ -126,3 +126,20 @@ details p{color:var(--txt-2);margin-top:8px}
 .cargo svg{width:30px;height:30px;padding:6px;border-radius:10px;background:var(--panel-2);fill:none;stroke:var(--destaque);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 @keyframes rolar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.trilho{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.grupo[aria-hidden]{display:none}}
+
+/* revisar x decidir */
+.compara{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;margin-top:24px;align-items:stretch}
+.compara-col h3{font-weight:900;font-size:19px;margin-bottom:12px}
+.compara-col ul{list-style:none;padding:0}
+.compara-col li{position:relative;padding-left:30px;margin:10px 0;color:var(--txt-2);font-weight:600}
+.compara-col li::before{position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900}
+.lista-x li::before{content:'–';background:var(--panel-2);color:var(--muted)}
+.lista-v li::before{content:'✓';background:var(--verde);color:#fff}
+.compara-col:not(.ativo){opacity:.85}
+.compara-col.ativo{border:2px solid var(--primario)}
+.compara-col.ativo li{color:var(--txt)}
+@media (max-width:720px){.compara{grid-template-columns:1fr}}
+
+/* sinais de confiança nos preços */
+.confianca{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:20px;color:var(--muted);font-size:14px;font-weight:700}
+.confianca span::before{content:'✓ ';color:var(--verde);font-weight:900}
