@@ -1,0 +1,8 @@
+{
+  "appId": "br.com.jurisplay.app",
+  "appName": "Jurisplay",
+  "webDir": "www",
+  "backgroundColor": "#000000",
+  "ios": { "contentInset": "always" },
+  "android": { "allowMixedContent": false }
+}
