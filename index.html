@@ -827,7 +827,6 @@ if (Array.isArray(data.areas)) {
   console.error('[TRIBUNAL] manifest.json com estrutura desconhecida', data);
 }
 
-JurisAcesso.definirIndice(manifestAreas);
 filteredCases = [...manifest];
 applyAreaFilter();  
     updateManifestInfo();
@@ -852,22 +851,24 @@ function updateManifestInfo() {
     `<span style="color:var(--cyan)">${total}</span> casos disponíveis
      &nbsp;·&nbsp; <span style="color:var(--green)">${played}</span> jogados
      &nbsp;·&nbsp; <span style="color:var(--yellow)">${Math.max(0,total-played)}</span> restantes`
-    + (JurisAcesso.temCompleto() ? '' :
-      `<br><span style="color:var(--yellow)">${manifest.filter(JurisAcesso.liberado).length} grátis</span>
-       <br><button class="btn-start" style="margin-top:8px" onclick="liberarTudo()">🔓 LIBERAR TODOS OS CASOS</button>
-       <br><a href="#" onclick="restaurarCompra();return false" style="color:var(--muted);font-size:16px">Já comprei: restaurar compra</a>`);
+    + (JurisAcesso.assinante() ? '' :
+      `<br><span style="color:var(--yellow)">${JurisAcesso.gratisRestantes()} de ${JurisAcesso.CASOS_GRATIS} casos grátis restantes</span>
+       <br><button class="btn-start" style="margin-top:8px" onclick="assinar('mensal')">ASSINAR · MENSAL</button>
+       <button class="btn-start" style="margin-top:8px" onclick="assinar('anual')">ASSINAR · ANUAL</button>
+       <br><a href="#" onclick="restaurarCompra();return false" style="color:var(--muted);font-size:16px">Já assino: restaurar assinatura</a>`);
 }
 
-async function liberarTudo() {
+async function assinar(plano) {
   if (!JurisAcesso.lojaPronta()) {
     document.getElementById('manifest-info').insertAdjacentHTML('beforeend',
-      '<br><span style="color:var(--muted)">A compra abre quando o app estiver nas lojas.</span>');
+      '<br><span style="color:var(--muted)">A assinatura abre quando o app estiver nas lojas.</span>');
     return;
   }
-  if (await JurisAcesso.comprar('completo')) { applyAreaFilter(); updateManifestInfo(); }
+  if (await JurisAcesso.assinar(plano)) { applyAreaFilter(); updateManifestInfo(); }
 }
 async function restaurarCompra() {
   if (await JurisAcesso.restaurar()) { applyAreaFilter(); updateManifestInfo(); }
+}
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -902,6 +903,7 @@ async function changeCase() { SFX.blip(); if (currentFile) sessionSkipped.add(cu
 async function loadCase(file) {
   // ↓ ADICIONE essas 2 linhas logo no início
   if (!file) { renderError('Caso não encontrado.', true); return; }
+  JurisAcesso.marcarJogado(file);
   if (!currentCase && !file) return;
   showScreen('s-game');
   renderLoading(file);
@@ -1484,7 +1486,7 @@ function applyAreaFilter() {
     );
   }
 
-  // No app, sem a compra do jogo completo, só os casos grátis entram no sorteio.
+  // No app, sem assinatura, só entram no sorteio os casos que ainda podem ser jogados de graça.
   filteredCases = filteredCases.filter(JurisAcesso.liberado);
   updateFilterCount();
 }

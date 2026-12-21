@@ -34,16 +34,18 @@ npm run ios       # abre o projeto no Xcode (só no Mac)
 - Ícone e tela de abertura ainda são os padrão do Capacitor.
 - Venda dentro do app: pelas regras das lojas, conteúdo digital é vendido pela compra no próprio app (Apple e Google ficam com 15% no programa para pequenos desenvolvedores).
 
-## Compra única (escolhida em 21/12/2026)
+## Assinatura (decidida em 21/12/2026)
 
-- No site tudo continua liberado. No app, os 2 primeiros casos de cada área são grátis.
-- O resto abre com uma compra única dentro do app, produto `br.com.jurisplay.completo`
-  (não consumível), a ser criado na App Store e no Google Play com o mesmo nome.
+- No site tudo continua liberado. No app, o jogador testa 2 casos à escolha dele, de graça.
+- O resto abre com a assinatura, mensal (`br.com.jurisplay.mensal`) ou anual
+  (`br.com.jurisplay.anual`), a criar na App Store e no Google Play com esses nomes,
+  no mesmo grupo de assinaturas.
 - O código está em `js/acesso.js`. Falta ligar o plugin de compras do app
   (por exemplo `cordova-plugin-purchase`), que deve oferecer `window.JurisLoja`
-  com `comprar(id)` e `restaurar()`, cada um devolvendo os produtos que o jogador tem.
-- Para vender assinatura ou pacotes de casos depois: crie o produto na loja,
-  acrescente em `PRODUTOS` e diga em `liberado()` o que ele abre.
-- Hoje a compra fica guardada no aparelho. Para valer também no site e em outro
-  celular pela conta, falta conferir o recibo da loja num servidor (dá para fazer
-  no mesmo Worker do Cloudflare, sem custo).
+  com `comprar(id)` e `restaurar()`, cada um devolvendo os produtos ATIVOS do jogador.
+  Ao abrir, o app confere na loja se a assinatura continua ativa.
+- Para vender outra coisa depois (pacote de casos, compra única): crie o produto na
+  loja, acrescente em `PRODUTOS` e diga em `liberado()` o que ele abre.
+- Hoje a assinatura vale no aparelho. Para valer também no site e em outro celular
+  pela conta, falta conferir o recibo da loja num servidor (dá para fazer no mesmo
+  Worker do Cloudflare, sem custo).
