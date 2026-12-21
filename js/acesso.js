@@ -10,8 +10,10 @@
 // liberado() o que ele abre.
 (function () {
   const PRODUTOS = {
-    mensal: { id: 'br.com.jurisplay.mensal', direito: 'assinante' },
-    anual:  { id: 'br.com.jurisplay.anual',  direito: 'assinante' },
+    // Preços aprovados em 21/12/2026. O valor cobrado de verdade é o que for
+    // cadastrado em cada loja; estes servem só para o texto dos botões.
+    mensal: { id: 'br.com.jurisplay.mensal', direito: 'assinante', preco: 'R$ 9,90/mês' },
+    anual:  { id: 'br.com.jurisplay.anual',  direito: 'assinante', preco: 'R$ 79,90/ano' },
   };
   const CASOS_GRATIS = 2;
 

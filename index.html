@@ -433,7 +433,7 @@ body{animation:flicker 10s infinite}
       <div style="margin:16px 0">
         <div id="menu-jw" class="char-wrap bob-anim" style="display:inline-flex">
           <canvas id="menu-jc" class="char-canvas"></canvas>
-          <div id="menu-jc-label" class="char-label">DR. PIXEL — JUIZ</div>
+          <div id="menu-jc-label" class="char-label">JUSTINO PRADO — JUIZ</div>
         </div>
       </div>
       <div class="hi-score-lbl">HI-SCORE: <span id="hi-val">000</span></div>
@@ -735,7 +735,7 @@ function setCharacter(charType, state, canvasId, wrapId, labelOverride) {
   renderCharacter(canvas, charType, state);
   if (label) {
     const auto = {
-      judge:     'DR. PIXEL',
+      judge:     'JUIZ JUSTINO',
       plaintiff: currentCase ? currentCase.plaintiff.split(' ')[0].toUpperCase() : 'CLIENTE',
       defendant: currentCase ? currentCase.defendant.split(' ')[0].toUpperCase() : 'ADVERSÁRIO',
     };
@@ -853,8 +853,8 @@ function updateManifestInfo() {
      &nbsp;·&nbsp; <span style="color:var(--yellow)">${Math.max(0,total-played)}</span> restantes`
     + (JurisAcesso.assinante() ? '' :
       `<br><span style="color:var(--yellow)">${JurisAcesso.gratisRestantes()} de ${JurisAcesso.CASOS_GRATIS} casos grátis restantes</span>
-       <br><button class="btn-start" style="margin-top:8px" onclick="assinar('mensal')">ASSINAR · MENSAL</button>
-       <button class="btn-start" style="margin-top:8px" onclick="assinar('anual')">ASSINAR · ANUAL</button>
+       <br><button class="btn-start" style="margin-top:8px" onclick="assinar('mensal')">ASSINAR · R$ 9,90/MÊS</button>
+       <button class="btn-start" style="margin-top:8px" onclick="assinar('anual')">ASSINAR · R$ 79,90/ANO</button>
        <br><a href="#" onclick="restaurarCompra();return false" style="color:var(--muted);font-size:16px">Já assino: restaurar assinatura</a>`);
 }
 
@@ -1121,7 +1121,7 @@ function shuffleArray(array) {
   currentPhaseChar    = hasOpponent ? 'defendant' : 'judge';
   const charLabel     = hasOpponent
     ? `${c.defendant.split(' ')[0].toUpperCase()}<br><span style="color:var(--muted)">ADVERSÁRIO</span>`
-    : 'DR. PIXEL<br><span style="color:var(--muted)">JUIZ</span>';
+    : 'JUSTINO PRADO<br><span style="color:var(--muted)">JUIZ</span>';
   const charColor     = hasOpponent ? 'var(--orange)' : 'var(--yellow)';
 
   const trailHTML = c.phases.map((ph, i) => {
@@ -1380,7 +1380,7 @@ function renderResult() {
         <div id="r-judge-w" class="char-wrap bob-anim">
           <canvas id="r-judge-c" class="char-canvas"></canvas>
           <div id="r-judge-c-label" class="char-label" style="color:var(--yellow)">
-            DR. PIXEL<br><span style="color:var(--muted)">JUIZ</span>
+            JUSTINO PRADO<br><span style="color:var(--muted)">JUIZ</span>
           </div>
         </div>
       </div>

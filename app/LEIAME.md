@@ -37,8 +37,8 @@ npm run ios       # abre o projeto no Xcode (só no Mac)
 ## Assinatura (decidida em 21/12/2026)
 
 - No site tudo continua liberado. No app, o jogador testa 2 casos à escolha dele, de graça.
-- O resto abre com a assinatura, mensal (`br.com.jurisplay.mensal`) ou anual
-  (`br.com.jurisplay.anual`), a criar na App Store e no Google Play com esses nomes,
+- O resto abre com a assinatura, mensal a R$ 9,90 (`br.com.jurisplay.mensal`) ou anual
+  a R$ 79,90 (`br.com.jurisplay.anual`), a criar na App Store e no Google Play com esses nomes,
   no mesmo grupo de assinaturas.
 - O código está em `js/acesso.js`. Falta ligar o plugin de compras do app
   (por exemplo `cordova-plugin-purchase`), que deve oferecer `window.JurisLoja`
@@ -49,3 +49,9 @@ npm run ios       # abre o projeto no Xcode (só no Mac)
 - Hoje a assinatura vale no aparelho. Para valer também no site e em outro celular
   pela conta, falta conferir o recibo da loja num servidor (dá para fazer no mesmo
   Worker do Cloudflare, sem custo).
+
+## Personagens (nomes aprovados em 21/12/2026)
+
+Juiz Justino Prado, Dra. Helena Lins (juíza), Dr. Vicente Brecha (advogado da outra parte),
+Dra. Clara Fontes (advogada do jogador). Clientes só com o primeiro nome, como Seu Antônio.
+As imagens com 5 expressões de cada um estão na pasta de personagens do projeto.
