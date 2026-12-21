@@ -8,7 +8,6 @@
   const pediu = /[?&]teste=app\b/.test(location.search);
   if (!previa && !pediu) return;
   window.JurisTeste = true;
-  document.documentElement.dataset.tema = localStorage.getItem('teste:tema') || 'clara';
 
   const ler = () => { try { return JSON.parse(localStorage.getItem('teste:ativos') || '[]'); } catch (e) { return []; } };
   window.JurisLoja = {

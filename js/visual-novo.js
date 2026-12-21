@@ -46,6 +46,29 @@
   else trocarPixel();
 
 
+
+  // ── Modo dia e modo noite ──
+  // Começa no modo dia (paleta clara). A escolha fica guardada no aparelho.
+  const LUA = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  const SOL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  window.JurisTema = {
+    atual: () => document.documentElement.dataset.tema === 'grafite' ? 'grafite' : 'clara',
+    trocar() {
+      const novo = this.atual() === 'clara' ? 'grafite' : 'clara';
+      document.documentElement.dataset.tema = novo;
+      try { localStorage.setItem('jp:tema', novo); } catch (e) { /* segue */ }
+      this.desenhar();
+    },
+    desenhar() {
+      const noite = this.atual() === 'grafite';
+      document.querySelectorAll('.jp-tema').forEach((b) => {
+        b.innerHTML = (noite ? SOL : LUA) + '<span>' + (noite ? 'Modo dia' : 'Modo noite') + '</span>';
+        b.setAttribute('aria-label', noite ? 'Mudar para o modo dia' : 'Mudar para o modo noite');
+      });
+    },
+  };
+  window.JurisTema.desenhar();
+
   // ── Faixa de áreas: arrastar para o lado (dedo ou mouse) ──
   function faixaDeAreas() {
     const f = document.getElementById('area-filter-buttons');
@@ -92,19 +115,11 @@
 
   if (!window.JurisTeste) return;
 
-  // ── Modo de teste: faixa de aviso e troca de paleta ──
-  const tema = () => document.documentElement.dataset.tema || 'clara';
+  // ── Modo de teste: faixa de aviso ──
   const faixa = document.createElement('div');
   faixa.id = 'teste-faixa';
-  faixa.innerHTML = '<span class="txt">Teste · nada é cobrado</span>'
-    + '<span>Paleta:</span><button type="button" data-t="clara">Clara</button><button type="button" data-t="grafite">Grafite</button>'
-    + '<button type="button" class="zerar">Recomeçar teste</button>';
-  function marcarTema() { faixa.querySelectorAll('[data-t]').forEach((b) => b.classList.toggle('on', b.dataset.t === tema())); }
-  faixa.querySelectorAll('[data-t]').forEach((b) => {
-    b.onclick = () => { document.documentElement.dataset.tema = b.dataset.t; localStorage.setItem('teste:tema', b.dataset.t); marcarTema(); };
-  });
+  faixa.innerHTML = '<span class="txt">Teste · nada é cobrado</span><button type="button" class="zerar">Recomeçar teste</button>';
   faixa.querySelector('.zerar').onclick = () => window.JurisTesteZerar();
-  marcarTema();
   document.body.prepend(faixa);
 
   // ── Atalho de teste: ver o jogo sem entrar na conta ──

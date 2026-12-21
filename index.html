@@ -369,6 +369,7 @@ body{animation:flicker 10s infinite}
 #conta-bar{display:none;font-family:var(--body);font-size:15px;color:var(--muted);text-align:center;margin-top:10px}
 #conta-bar .login-link{margin:6px 8px 0}
 </style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jp:tema')||'clara'}catch(e){document.documentElement.dataset.tema='clara'}</script>
 <link rel="stylesheet" href="css/visual-novo.css">
 </head>
 
@@ -380,6 +381,7 @@ body{animation:flicker 10s infinite}
   <!-- ════ LOGIN ═══════════════════════════════════ -->
   <div id="s-login" class="screen">
     <div class="jp-login">
+      <div class="jp-login-topo"><button type="button" class="jp-tema" onclick="JurisTema.trocar()"></button></div>
       <img class="char-img jp-login-img" src="img/personagens/juiz/feliz.webp" alt="Juiz Justino Prado">
       <h1 class="jp-marca-grande">Jurisplay</h1>
       <p class="jp-sub">Aprenda Direito resolvendo casos tirados de provas de concurso.</p>
@@ -426,7 +428,7 @@ body{animation:flicker 10s infinite}
   <div id="s-menu" class="screen active">
     <header class="jp-top">
       <div class="jp-marca">Jurisplay</div>
-      <div class="jp-recorde">Recorde <b id="hi-val">000</b></div>
+      <div class="jp-top-dir"><button type="button" class="jp-tema" onclick="JurisTema.trocar()"></button><div class="jp-recorde">Recorde <b id="hi-val">000</b></div></div>
     </header>
 
     <section class="jp-areas" id="area-filter-container">
