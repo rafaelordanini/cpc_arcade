@@ -379,144 +379,105 @@ body{animation:flicker 10s infinite}
 
   <!-- ════ LOGIN ═══════════════════════════════════ -->
   <div id="s-login" class="screen">
-    <div class="pbox pbox-yellow" style="text-align:center;padding:24px">
-      <span class="logo-l1">⚖ GAMIFICANDO ⚖</span>
-      <span class="logo-l2">O ENSINO DO DIREITO</span>
-    </div>
-    <div class="pbox pbox-green">
-      <label class="login-lbl" for="login-email">E-MAIL</label>
-      <input id="login-email" class="login-field" type="email" autocomplete="email" inputmode="email">
-      <label class="login-lbl" for="login-senha">SENHA</label>
-      <input id="login-senha" class="login-field" type="password" autocomplete="current-password">
-      <div id="login-confirma-box" style="display:none">
-        <label class="login-lbl" for="login-senha2">REPITA A SENHA</label>
-        <input id="login-senha2" class="login-field" type="password" autocomplete="new-password">
+    <div class="jp-login">
+      <img class="char-img jp-login-img" src="img/personagens/juiz/feliz.webp" alt="Juiz Justino Prado">
+      <h1 class="jp-marca-grande">Jurisplay</h1>
+      <p class="jp-sub">Aprenda Direito resolvendo casos tirados de provas de concurso.</p>
+      <div class="pbox jp-form">
+        <button class="jp-btn-social" onclick="JurisConta.entrarComGoogle()"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Entrar com Google</span></button>
+        <button id="btn-apple" class="jp-btn-social" style="display:none" onclick="JurisConta.entrarComApple()"><span class="jp-apple" aria-hidden="true"></span><span>Entrar com Apple</span></button>
+        <div class="jp-ou"><span>ou com e-mail</span></div>
+        <label class="login-lbl" for="login-email">E-mail</label>
+        <input id="login-email" class="login-field" type="email" autocomplete="email" inputmode="email" placeholder="seu@email.com">
+        <label class="login-lbl" for="login-senha">Senha</label>
+        <input id="login-senha" class="login-field" type="password" autocomplete="current-password">
+        <div id="login-confirma-box" style="display:none">
+          <label class="login-lbl" for="login-senha2">Repita a senha</label>
+          <input id="login-senha2" class="login-field" type="password" autocomplete="new-password">
+        </div>
+        <button class="btn-start jp-full" onclick="JurisConta.entrar()">Entrar</button>
+        <div class="jp-links">
+          <button class="login-link" onclick="JurisConta.criarConta()">Criar conta</button>
+          <button class="login-link" onclick="JurisConta.esqueciSenha()">Esqueci a senha</button>
+        </div>
+        <div id="login-msg" class="login-msg" role="status" aria-live="polite"></div>
       </div>
-      <div class="action-row">
-        <button class="btn-px btn-green" onclick="JurisConta.entrar()">► ENTRAR</button>
-        <button class="btn-px btn-cyan" onclick="JurisConta.criarConta()">+ CRIAR CONTA</button>
-      </div>
-      <div class="action-row">
-        <button class="btn-px btn-yellow" onclick="JurisConta.entrarComGoogle()">G ENTRAR COM GOOGLE</button>
-        <button id="btn-apple" class="btn-px btn-yellow" style="display:none" onclick="JurisConta.entrarComApple()">ENTRAR COM APPLE</button>
-      </div>
-      <div style="text-align:center">
-        <button class="login-link" onclick="JurisConta.esqueciSenha()">ESQUECI A SENHA</button>
-      </div>
-      <div id="login-msg" class="login-msg" role="status" aria-live="polite"></div>
     </div>
   </div>
 
   <!-- ════ CONFIRMAR E-MAIL ══════════════════════════ -->
   <div id="s-verificar" class="screen">
-    <div class="pbox pbox-yellow" style="text-align:center;padding:24px">
-      <span class="logo-l1">⚖ GAMIFICANDO ⚖</span>
-      <span class="logo-l2">O ENSINO DO DIREITO</span>
-    </div>
-    <div class="pbox pbox-green" style="text-align:center">
-      <div class="login-lbl">CONFIRME SEU E-MAIL</div>
-      <div class="login-msg" style="color:var(--text,#fff)">Enviamos um link para <b id="verif-email"></b>.<br>Abra o e-mail, toque no link e volte aqui. Se não achar, olhe no spam.</div>
-      <div class="action-row">
-        <button class="btn-px btn-green" onclick="JurisConta.jaConfirmei()">✓ JÁ CONFIRMEI</button>
-        <button class="btn-px btn-cyan" onclick="JurisConta.reenviar()">↻ REENVIAR E-MAIL</button>
+    <div class="jp-login">
+      <img class="char-img jp-login-img" src="img/personagens/juiz/neutro.webp" alt="Juiz Justino Prado">
+      <h1 class="jp-marca-grande">Confirme seu e-mail</h1>
+      <div class="pbox jp-form" style="text-align:center">
+        <div class="login-msg" style="color:var(--white)">Enviamos um link para <b id="verif-email"></b>. Abra o e-mail, toque no link e volte aqui. Se não achar, olhe no spam.</div>
+        <button class="btn-start jp-full" onclick="JurisConta.jaConfirmei()">Já confirmei</button>
+        <div class="jp-links">
+          <button class="login-link" onclick="JurisConta.reenviar()">Reenviar e-mail</button>
+          <button class="login-link" onclick="JurisConta.sair()">Usar outro e-mail</button>
+        </div>
+        <div id="verif-msg" class="login-msg" role="status" aria-live="polite"></div>
       </div>
-      <div style="text-align:center">
-        <button class="login-link" onclick="JurisConta.sair()">USAR OUTRO E-MAIL</button>
-      </div>
-      <div id="verif-msg" class="login-msg" role="status" aria-live="polite"></div>
     </div>
   </div>
 
   <!-- ════ MENU ════════════════════════════════════ -->
   <div id="s-menu" class="screen active">
-    <div class="pbox pbox-yellow" style="text-align:center;padding:24px">
-      <span class="logo-l1">⚖ GAMIFICANDO ⚖</span>
-      <span class="logo-l2">O ENSINO DO DIREITO</span>
-      <div style="margin:16px 0">
-        <div id="menu-jw" class="char-wrap bob-anim" style="display:inline-flex">
-          <canvas id="menu-jc" class="char-canvas"></canvas>
-          <div id="menu-jc-label" class="char-label">JUSTINO PRADO — JUIZ</div>
-        </div>
+    <header class="jp-top">
+      <div class="jp-marca">Jurisplay</div>
+      <div class="jp-recorde">Recorde <b id="hi-val">000</b></div>
+    </header>
+
+    <section class="jp-areas" id="area-filter-container">
+      <p class="filter-label">Escolha a área do Direito</p>
+      <div id="area-filter-buttons">
+        <button class="filter-btn active" onclick="filterArea('todos')" data-area="todos">Todas</button>
+        <button class="filter-btn" onclick="filterArea('civil')" data-area="direito_civil">Civil</button>
+        <button class="filter-btn" onclick="filterArea('penal')" data-area="direito_penal">Penal</button>
+        <button class="filter-btn" onclick="filterArea('constitucional')" data-area="direito_constitucional">Constitucional</button>
+        <button class="filter-btn" onclick="filterArea('trabalho')" data-area="direito_trabalho">Trabalho</button>
+        <button class="filter-btn" onclick="filterArea('administrativo')" data-area="direito_administrativo">Administrativo</button>
+        <button class="filter-btn" onclick="filterArea('tributario')" data-area="direito_tributario">Tributário</button>
+        <button class="filter-btn" onclick="filterArea('ambiental')" data-area="direito_ambiental">Ambiental</button>
+        <button class="filter-btn" onclick="filterArea('consumidor')" data-area="direito_consumidor">Consumidor</button>
       </div>
-      <div class="hi-score-lbl">HI-SCORE: <span id="hi-val">000</span></div>
-      <div id="conta-bar">
-        <span id="conta-email"></span> · <span id="conta-jogados"></span><br>
-        <button class="login-link" onclick="JurisConta.sair()">SAIR</button>
-        <button class="login-link" onclick="JurisConta.excluirConta()">EXCLUIR CONTA</button>
+      <p id="filter-case-count" class="filter-count" hidden></p>
+    </section>
+
+    <section class="pbox jp-hero">
+      <div id="menu-jw" class="char-wrap bob-anim">
+        <canvas id="menu-jc" class="char-canvas"></canvas>
+        <div id="menu-jc-label" class="char-label">Juiz Justino Prado</div>
       </div>
+      <p class="jp-balao">Pronto para a próxima audiência? Escolha a área e eu chamo o seu caso.</p>
+      <button id="btn-abrir" class="btn-start jp-full" onclick="openCase()" disabled>Carregando casos...</button>
+      <div id="manifest-info"></div>
+    </section>
+
+    <section class="pbox jp-como">
+      <p class="jp-tit">Como funciona</p>
+      <ul>
+        <li><b>Casos de concurso.</b> Cada caso tem de 3 a 5 fases tiradas de provas de juiz, promotor e outras carreiras.</li>
+        <li><b>Você decide.</b> Em cada fase, escolha a melhor saída como advogado, promotor ou juiz.</li>
+        <li><b>Aprenda com o erro.</b> Errou? O jogo mostra o fundamento e a lei que resolvem a questão.</li>
+      </ul>
+    </section>
+
+    <div id="conta-bar" class="jp-conta">
+      <span id="conta-email"></span> <span id="conta-jogados"></span>
+      <div><button class="login-link" onclick="JurisConta.sair()">Sair</button>
+      <button class="login-link" onclick="JurisConta.excluirConta()">Excluir conta</button></div>
     </div>
-
-    
-    <div class="pbox pbox-green">
-
-  
-      
-      <div style="font-family:var(--ui);font-size:13px;color:var(--cyan);letter-spacing:0.5px;margin-bottom:12px">
-    
-        ◄ COMO FUNCIONA ►
-      </div>
-      <div style="font-family:var(--body);font-size:16px;color:var(--dim);line-height:1.85">
-        Cada sessão apresenta <span style="color:var(--yellow)">1 caso</span> com
-        <span style="color:var(--yellow)">3 a 5 fases</span> encadeadas.
-        Você pode ser o <span style="color:var(--cyan)">advogado, o promotor ou o juiz</span> —
-        tome decisões reais a cada fase.
-        O caso é escolhido <span style="color:var(--green)">aleatoriamente</span>
-        e varia a cada sessão.
-        Ao final, retorna ao menu para um novo caso.
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
-        <div style="font-family:var(--ui);font-size:12px;line-height:2.4;
-             border:1px solid rgba(0,255,65,.3);padding:10px">
-          ✓ <span style="color:var(--green)">ACERTO</span><br>+10 PONTOS
-        </div>
-        <div style="font-family:var(--ui);font-size:12px;line-height:2.4;
-             border:1px solid rgba(255,60,60,.3);padding:10px">
-          ✗ <span style="color:var(--red)">ERRO</span><br>VER FUNDAMENTO
-        </div>
-      </div>
-    </div>
-
-    <div class="pbox" style="text-align:center;padding:14px">
-      <div id="manifest-info" style="font-family:var(--body);font-size:16px;color:var(--muted);line-height:1.8">
-        ⏳ Carregando casos...
-      </div>
-    </div>
-
-    <div style="text-align:center;margin-bottom:6px">
-      <button id="btn-abrir" class="btn-start" onclick="openCase()" disabled>
-        ⏳ CARREGANDO...
-      </button>
-    </div>
-    <div class="blink-lbl" style="text-align:center">✦ SELECIONE UM CASO ✦</div>
-    <!-- ===== FILTRO DE ÁREA ===== -->
-<div id="area-filter-container">
-  <p class="filter-label">⚖️ ESCOLHA A ÁREA DO DIREITO</p>
-  <div id="area-filter-buttons">
-    <button class="filter-btn active" onclick="filterArea('todos')"     data-area="todos">🌐 TODOS</button>
-    <button class="filter-btn"        onclick="filterArea('civil')"     data-area="direito_civil">📋 CIVIL</button>
-    <button class="filter-btn"        onclick="filterArea('penal')"     data-area="direito_penal">⚔️ PENAL</button>
-    <button class="filter-btn"        onclick="filterArea('constitucional')" data-area="direito_constitucional">🏛️ CONSTITUCIONAL</button>
-    <button class="filter-btn"        onclick="filterArea('trabalho')"  data-area="direito_trabalho">👷 TRABALHO</button>
-    <button class="filter-btn"        onclick="filterArea('administrativo')" data-area="direito_administrativo">🏢 ADMINISTRATIVO</button>
-    <button class="filter-btn"        onclick="filterArea('tributario')" data-area="direito_tributario">💰 TRIBUTÁRIO</button>
-    <button class="filter-btn"        onclick="filterArea('ambiental')" data-area="direito_ambiental">🌿 AMBIENTAL </button>
-    <button class="filter-btn"        onclick="filterArea('consumidor')" data-area="direito_consumidor">🧢 CONSUMIDOR </button>
-
-   
-</button>
-  </div>
-  <p id="filter-case-count" class="filter-count">⏳ carregando...</p>
-</div>
-<!-- ===== FIM DO FILTRO ===== -->
   </div>
 
   <!-- ════ JOGO ════════════════════════════════════ -->
   <div id="s-game" class="screen">
     <div class="hud">
-      <button class="hud-btn" onclick="openExitModal()">🏠 MENU</button>
+      <button class="hud-btn" onclick="openExitModal()">Menu</button>
       <div class="hud-sep"></div>
       <div class="hud-item">
-        <div class="hud-lbl">SCORE</div>
+        <div class="hud-lbl">Pontos</div>
         <div class="hud-val" id="hud-score">000</div>
       </div>
       <div class="hud-mid">
@@ -526,7 +487,7 @@ body{animation:flicker 10s infinite}
         <div class="prog-lbl" id="hud-txt">FASE 1/3</div>
       </div>
       <div class="hud-item">
-        <div class="hud-lbl">ACERTOS</div>
+        <div class="hud-lbl">Acertos</div>
         <div class="hud-val" id="hud-hits" style="color:var(--cyan)">0/0</div>
       </div>
     </div>
@@ -539,11 +500,11 @@ body{animation:flicker 10s infinite}
 <div class="modal-bg" id="exit-modal">
   <div class="modal-box">
     <div class="modal-icon">⚠️</div>
-    <div class="modal-title">ABANDONAR?</div>
-    <p class="modal-msg">Se sair agora o progresso<br>deste caso será <strong>PERDIDO</strong>.</p>
+    <div class="modal-title">Sair do caso?</div>
+    <p class="modal-msg">Se sair agora, o progresso deste caso será perdido.</p>
     <div class="action-row">
-      <button class="btn-px btn-muted" onclick="confirmExit()">SIM, SAIR</button>
-      <button class="btn-px btn-green" onclick="closeExitModal()">CONTINUAR</button>
+      <button class="btn-px btn-muted" onclick="confirmExit()">Sair</button>
+      <button class="btn-px btn-green" onclick="closeExitModal()">Continuar jogando</button>
     </div>
   </div>
 </div>
@@ -737,9 +698,9 @@ function setCharacter(charType, state, canvasId, wrapId, labelOverride) {
   renderCharacter(canvas, charType, state);
   if (label) {
     const auto = {
-      judge:     'JUIZ JUSTINO',
-      plaintiff: currentCase ? currentCase.plaintiff.split(' ')[0].toUpperCase() : 'CLIENTE',
-      defendant: currentCase ? currentCase.defendant.split(' ')[0].toUpperCase() : 'ADVERSÁRIO',
+      judge:     'Juiz Justino',
+      plaintiff: currentCase ? currentCase.plaintiff.split(' ')[0] : 'Cliente',
+      defendant: currentCase ? currentCase.defendant.split(' ')[0] : 'Adversário',
     };
     label.textContent = labelOverride || auto[charType] || charType.toUpperCase();
   }
@@ -834,7 +795,7 @@ applyAreaFilter();
     updateManifestInfo();
     const btn = document.getElementById('btn-abrir');
     btn.disabled = false;
-    btn.textContent = '► ABRIR CASO';
+    btn.textContent = 'Jogar um caso';
   } catch(e) {
     console.error('[TRIBUNAL]', e);
     document.getElementById('manifest-info').innerHTML =
@@ -843,21 +804,23 @@ applyAreaFilter();
         <span style="color:var(--yellow)">python -m http.server 8000</span><br>
         ou use o Live Server do VS Code.
       </span>`;
-    document.getElementById('btn-abrir').textContent = '✗ SEM SERVIDOR';
+    document.getElementById('btn-abrir').textContent = 'Sem conexão';
   }
 })();
 
 function updateManifestInfo() {
-  const total = manifest.length, played = sessionPlayed.size;
-  document.getElementById('manifest-info').innerHTML =
-    `<span style="color:var(--cyan)">${total}</span> casos disponíveis
-     &nbsp;·&nbsp; <span style="color:var(--green)">${played}</span> jogados
-     &nbsp;·&nbsp; <span style="color:var(--yellow)">${Math.max(0,total-played)}</span> restantes`
-    + (JurisAcesso.assinante() ? '' :
-      `<br><span style="color:var(--yellow)">${JurisAcesso.gratisRestantes()} de ${JurisAcesso.CASOS_GRATIS} casos grátis restantes</span>
-       <br><button class="btn-start" style="margin-top:8px" onclick="assinar('mensal')">ASSINAR · R$ 9,90/MÊS</button>
-       <button class="btn-start" style="margin-top:8px" onclick="assinar('anual')">ASSINAR · R$ 79,90/ANO</button>
-       <br><a href="#" onclick="restaurarCompra();return false" style="color:var(--muted);font-size:15px">Já assino: restaurar assinatura</a>`);
+  // Não mostra quantos casos existem. A oferta de assinatura só aparece
+  // depois que a pessoa já jogou pelo menos um caso grátis.
+  const el = document.getElementById('manifest-info');
+  if (!el) return;
+  const jaJogou = JurisAcesso.gratisRestantes() < JurisAcesso.CASOS_GRATIS;
+  if (JurisAcesso.assinante() || !jaJogou) { el.innerHTML = ''; return; }
+  const r = JurisAcesso.gratisRestantes();
+  el.innerHTML = `<div class="jp-oferta">
+      <p>${r ? `Você ainda tem <b>${r} caso grátis</b>.` : 'Você já jogou seus casos grátis.'} Assine para liberar todos os casos e os novos de toda semana.</p>
+      <button class="btn-px btn-muted" onclick="assinar('anual')">Ver planos</button>
+      <a href="#" class="login-link" onclick="restaurarCompra();return false">Já assino</a>
+    </div>`;
 }
 
 async function assinar(plano) {
@@ -1013,8 +976,8 @@ function renderError(msg) {
       <div style="font-family:var(--body);font-size:17px;color:var(--red);line-height:1.7">${msg}</div>
     </div>
     <div class="action-row">
-      <button class="btn-px btn-yellow" onclick="openCase()">TENTAR OUTRO</button>
-      <button class="btn-px btn-muted"  onclick="confirmExit()">🏠 MENU</button>
+      <button class="btn-px btn-yellow" onclick="openCase()">Tentar outro</button>
+      <button class="btn-px btn-muted"  onclick="confirmExit()">Menu</button>
     </div>`;
 }
 
@@ -1033,18 +996,18 @@ function renderIntro() {
 
   const c = currentCase;
   const canChange = manifest.filter(f => f !== currentFile).length > 0;
-  const pName = c.plaintiff.split(' ')[0].toUpperCase();
+  const pName = c.plaintiff.split(' ')[0];
 
   document.getElementById('game-body').innerHTML = `
     <div class="pbox pbox-yellow" style="text-align:center">
       <div style="font-family:var(--ui);font-size:12px;color:var(--muted);letter-spacing:0.5px;margin-bottom:10px">
-        ◄ CASO SELECIONADO ►
+        Seu próximo caso
       </div>
       <div style="margin-bottom:12px">
         <div id="intro-char-w" class="char-wrap bob-anim" style="display:inline-flex">
           <canvas id="intro-char-c" class="char-canvas"></canvas>
           <div id="intro-char-c-label" class="char-label" style="color:var(--cyan)">
-            ${pName}<br><span style="color:var(--muted)">SEU CLIENTE</span>
+            ${pName}<br><span style="color:var(--muted)">Seu cliente</span>
           </div>
         </div>
       </div>
@@ -1053,10 +1016,10 @@ function renderIntro() {
       <div class="case-area-tag">${c.area}</div>
       <div class="parties-row" style="margin-top:14px">
         <div class="party-chip party-autora">
-          <b>⚖ PARTE AUTORA</b><p>${c.plaintiff}</p>
+          <b>Parte autora</b><p>${c.plaintiff}</p>
         </div>
         <div class="party-chip party-re">
-          <b>🛡 PARTE RÉ</b><p>${c.defendant}</p>
+          <b>Parte ré</b><p>${c.defendant}</p>
         </div>
       </div>
       <div style="margin-top:10px;font-family:var(--ui);font-size:12px;color:var(--muted);letter-spacing:0.2px">
@@ -1065,22 +1028,20 @@ function renderIntro() {
     </div>
 
     <div class="pbox pbox-green">
-      <div class="sec-lbl" style="color:var(--cyan)">► BRIEFING — VOCÊ É O ADVOGADO</div>
+      <div class="sec-lbl" style="color:var(--cyan)">Entenda o caso</div>
       <div class="intro-txt">${c.intro}</div>
     </div>
 
     <div class="action-row" style="margin-top:16px">
       <button class="btn-px btn-green" onclick="startCase()" style="font-size:16px;padding:14px 24px">
-        ► INICIAR CASO
+        Começar o caso
       </button>
-      ${canChange ? `<button class="btn-px btn-yellow" onclick="changeCase()">🔀 MUDAR CASO</button>` : ''}
-      <button class="btn-px btn-muted" onclick="confirmExit()">🏠 MENU</button>
+      ${canChange ? `<button class="btn-px btn-yellow" onclick="changeCase()">Outro caso</button>` : ''}
+      <button class="btn-px btn-muted" onclick="confirmExit()">Menu</button>
     </div>
 
     <div style="text-align:center;margin-top:12px;font-family:var(--body);font-size:15px;color:var(--muted)">
-      ${sessionPlayed.size > 0
-        ? `${sessionPlayed.size} caso${sessionPlayed.size>1?'s':''} jogado${sessionPlayed.size>1?'s':''} nesta sessão`
-        : 'Primeiro caso da sessão'}
+      
     </div>`;
 
   const ic = document.getElementById('intro-char-c');
@@ -1122,8 +1083,8 @@ function shuffleArray(array) {
   const hasOpponent   = !!p.speaker;
   currentPhaseChar    = hasOpponent ? 'defendant' : 'judge';
   const charLabel     = hasOpponent
-    ? `${c.defendant.split(' ')[0].toUpperCase()}<br><span style="color:var(--muted)">ADVERSÁRIO</span>`
-    : 'JUSTINO PRADO<br><span style="color:var(--muted)">JUIZ</span>';
+    ? `${c.defendant.split(' ')[0]}<br><span style="color:var(--muted)">Adversário</span>`
+    : 'Justino Prado<br><span style="color:var(--muted)">Juiz</span>';
   const charColor     = hasOpponent ? 'var(--orange)' : 'var(--yellow)';
 
   const trailHTML = c.phases.map((ph, i) => {
@@ -1187,14 +1148,14 @@ currentShuffledOpts = shuffleArray(optsWithMeta);
     </div>
 
     <div class="pbox pbox-green" style="margin-bottom:${p.speaker?'0':'14px'}">
-      <div class="sec-lbl" style="color:var(--cyan)">► O QUE ACONTECEU</div>
+      <div class="sec-lbl" style="color:var(--cyan)">O que aconteceu</div>
       <div class="narrative-txt">${p.narrative}</div>
     </div>
 
     ${dialogueHTML}
 
     <div class="pbox" style="margin-top:${p.speaker?'14px':'0'}">
-      <div class="question-lbl">⚖ SUA DECISÃO:</div>
+      <div class="question-lbl">Sua decisão</div>
       <div class="question-txt">${p.question}</div>
     </div>
 
@@ -1202,7 +1163,7 @@ currentShuffledOpts = shuffleArray(optsWithMeta);
     
      ${currentShuffledOpts.map((o,i) => `
   <div class="opt" id="opt-${i}" onclick="pick(${i})">
-    <span class="opt-cur">►</span>
+    <span class="opt-cur"></span>
     <div class="opt-letter">${letters[i]}</div>
     <div class="opt-text">${o.text}</div>
   </div>`).join('')}
@@ -1265,12 +1226,12 @@ function pick(sel) {
     </div>` : '';
 
   const nextBtn = isLastPhase
-    ? `<button class="btn-px btn-green" onclick="renderResult()">► VER RESULTADO</button>`
-    : `<button class="btn-px btn-yellow" onclick="nextPhase()">► PRÓXIMA FASE</button>`;
+    ? `<button class="btn-px btn-green" onclick="renderResult()">Ver resultado</button>`
+    : `<button class="btn-px btn-yellow" onclick="nextPhase()">Próxima fase</button>`;
 
   const bridgeHTML = (!isLastPhase && p.bridge) ? `
     <div class="bridge-panel">
-      <div class="bridge-lbl">◄ O CASO CONTINUA ►</div>
+      <div class="bridge-lbl">O caso continua</div>
       <div class="bridge-txt">${p.bridge}</div>
     </div>` : '';
 
@@ -1279,20 +1240,20 @@ function pick(sel) {
       <div class="result-icon">${ok?'✅':'❌'}</div>
       ${starsHTML}
       <div class="result-title" style="color:${ok?'var(--green)':'var(--red)'}">
-        ${ok ? 'DECISÃO CORRETA!' : 'DECISÃO INCORRETA'}
+        ${ok ? 'Decisão correta!' : 'Decisão incorreta'}
       </div>
       <div style="font-family:var(--body);font-size:16px;color:var(--dim);margin-top:4px">
-        ${ok ? 'EXCELENTE ANÁLISE JURÍDICA!'
-             : `Resposta correta: <span style="color:var(--yellow);font-family:var(--ui);font-size:17px">[${letters[correctShuffledIdx]}]</span>`}
+        ${ok ? 'Excelente análise jurídica!'
+             : `Resposta correta: <span style="color:var(--yellow);font-family:var(--ui);font-size:17px">${letters[correctShuffledIdx]}</span>`}
              
       </div>
-      ${ok ? `<div class="result-pts">+ 10 PONTOS !!!</div>` : ''}
+      ${ok ? `<div class="result-pts">+10 pontos</div>` : ''}
     </div>
 
     <div class="pbox" style="margin-top:10px">
-      <div class="sec-lbl" style="color:var(--cyan)">► FUNDAMENTO JURÍDICO</div>
+      <div class="sec-lbl" style="color:var(--cyan)">Fundamento jurídico</div>
       <div class="explain-txt">${p.explanation}</div>
-      <div class="refs-lbl">BASE LEGAL:</div>
+      <div class="refs-lbl">Base legal</div>
       <div>${p.refs.map(r=>`<span class="ref-chip">${r}</span>`).join('')}</div>
     </div>
 
@@ -1300,7 +1261,7 @@ function pick(sel) {
 
     <div class="action-row">
       ${nextBtn}
-      <button class="btn-px btn-muted" onclick="openExitModal()">🏠 MENU</button>
+      <button class="btn-px btn-muted" onclick="openExitModal()">Menu</button>
     </div>
   `;
 
@@ -1338,21 +1299,21 @@ function renderResult() {
 
   let medal, title, msg, plaintiffState, judgeState;
   if (pct >= 100) {
-    medal='🏆'; title='CASO VENCIDO!';    msg='Domínio completo — todas as fases corretas!';
+    medal='🏆'; title='Caso vencido!';    msg='Domínio completo — todas as fases corretas!';
     plaintiffState='happy';   judgeState='happy';
   } else if (pct >= 67) {
-    medal='🥇'; title='BOA ADVOCACIA!';   msg='Análise sólida e bem fundamentada.';
+    medal='🥇'; title='Boa advocacia!';   msg='Análise sólida e bem fundamentada.';
     plaintiffState='happy';   judgeState='happy';
   } else if (pct >= 33) {
-    medal='🥈'; title='PARCIALMENTE...';  msg='Revise os fundamentos das fases erradas.';
+    medal='🥈'; title='Quase lá';  msg='Revise os fundamentos das fases erradas.';
     plaintiffState='neutral'; judgeState='neutral';
   } else {
-    medal='📚'; title='PRECISA REVISAR!'; msg='Estude os fundamentos antes do próximo caso.';
+    medal='📚'; title='Hora de revisar'; msg='Estude os fundamentos antes do próximo caso.';
     plaintiffState='worried'; judgeState='angry';
   }
 
   const isNewHi       = (GS.score > 0 && GS.score === hiScore);
-  const pName         = c.plaintiff.split(' ')[0].toUpperCase();
+  const pName         = c.plaintiff.split(' ')[0];
   const playedAfter   = new Set([...sessionPlayed, currentFile]);
   const nextAvailable = manifest.some(f => !playedAfter.has(f));
 
@@ -1376,13 +1337,13 @@ function renderResult() {
         <div id="r-plaintiff-w" class="char-wrap bob-anim">
           <canvas id="r-plaintiff-c" class="char-canvas"></canvas>
           <div id="r-plaintiff-c-label" class="char-label" style="color:var(--cyan)">
-            ${pName}<br><span style="color:var(--muted)">CLIENTE</span>
+            ${pName}<br><span style="color:var(--muted)">Cliente</span>
           </div>
         </div>
         <div id="r-judge-w" class="char-wrap bob-anim">
           <canvas id="r-judge-c" class="char-canvas"></canvas>
           <div id="r-judge-c-label" class="char-label" style="color:var(--yellow)">
-            JUSTINO PRADO<br><span style="color:var(--muted)">JUIZ</span>
+            Justino Prado<br><span style="color:var(--muted)">Juiz</span>
           </div>
         </div>
       </div>
@@ -1399,12 +1360,12 @@ function renderResult() {
         ${isNewHi ? `
           <div style="font-family:var(--ui);font-size:12px;color:var(--orange);
                letter-spacing:0.5px;margin-top:10px;animation:glowPulse 1.5s ease infinite">
-            ★ NOVO HI-SCORE! ★
+            Novo recorde!
           </div>` : ''}
       </div>
 
       <div class="pbox pbox-green">
-        <div class="sec-lbl" style="color:var(--cyan)">► RESULTADO POR FASE — ${c.icon} ${c.title}</div>
+        <div class="sec-lbl" style="color:var(--cyan)">Resultado por fase · ${c.icon} ${c.title}</div>
         ${phasesHTML}
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;text-align:center">
           <div style="border:2px solid rgba(100,100,100,.35);padding:10px">
@@ -1424,18 +1385,17 @@ function renderResult() {
 
       <div class="action-row">
         ${nextAvailable
-          ? `<button class="btn-px btn-yellow" onclick="openCase()" style="font-size:14px">🔀 PRÓXIMO CASO</button>`
+          ? `<button class="btn-px btn-yellow" onclick="openCase()" style="font-size:14px">Próximo caso</button>`
           : ''}
         <button class="btn-px btn-green" onclick="loadCase(currentFile)" style="font-size:14px">
           🔄 REVER CASO
         </button>
-        <button class="btn-px btn-cyan" onclick="confirmExit()">🏠 MENU</button>
+        <button class="btn-px btn-cyan" onclick="confirmExit()">Menu</button>
       </div>
 
       <div style="text-align:center;margin-top:14px;font-family:var(--ui);font-size:12px;
            color:var(--muted);letter-spacing:0.5px;line-height:2">
-        HI-SCORE: ${String(hiScore).padStart(3,'0')}
-        &nbsp;·&nbsp; SESSÃO: ${sessionPlayed.size}/${manifest.length} CASOS
+        Recorde: ${String(hiScore).padStart(3,'0')}
       </div>
     `;
 

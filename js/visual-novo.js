@@ -47,21 +47,29 @@
 
   if (!window.JurisTeste) return;
 
-  // ── Modo de teste: faixa de aviso ──
+  // ── Modo de teste: faixa de aviso e troca de paleta ──
+  const tema = () => document.documentElement.dataset.tema || 'clara';
   const faixa = document.createElement('div');
   faixa.id = 'teste-faixa';
-  faixa.innerHTML = 'Versão de teste do app · nada é cobrado<button type="button">Recomeçar teste</button>';
-  faixa.querySelector('button').onclick = () => window.JurisTesteZerar();
+  faixa.innerHTML = '<span class="txt">Versão de teste · nada é cobrado</span>'
+    + '<span>Paleta:</span><button type="button" data-t="clara">Clara</button><button type="button" data-t="grafite">Grafite</button>'
+    + '<button type="button" class="zerar">Recomeçar teste</button>';
+  function marcarTema() { faixa.querySelectorAll('[data-t]').forEach((b) => b.classList.toggle('on', b.dataset.t === tema())); }
+  faixa.querySelectorAll('[data-t]').forEach((b) => {
+    b.onclick = () => { document.documentElement.dataset.tema = b.dataset.t; localStorage.setItem('teste:tema', b.dataset.t); marcarTema(); };
+  });
+  faixa.querySelector('.zerar').onclick = () => window.JurisTesteZerar();
+  marcarTema();
   document.body.prepend(faixa);
 
   // ── Atalho de teste: ver o jogo sem entrar na conta ──
-  const login = document.getElementById('s-login');
-  if (login) {
+  const form = document.querySelector('#s-login .jp-form');
+  if (form) {
     const b = document.createElement('button');
-    b.id = 'teste-visitante'; b.type = 'button';
+    b.type = 'button'; b.className = 'login-link'; b.style.cssText = 'display:block;margin:14px auto 0;text-decoration:underline';
     b.textContent = 'Testar sem entrar na conta';
     b.onclick = () => { showScreen('s-menu'); try { updateManifestInfo(); } catch (e) { /* segue */ } };
-    (login.querySelector('.pbox:last-of-type') || login).appendChild(b);
+    form.appendChild(b);
   }
 
   // ── Tela de assinatura ──
@@ -70,10 +78,10 @@
   pw.innerHTML = `
     <div class="pw" role="dialog" aria-modal="true">
       <img class="char-img" src="img/personagens/juiz/feliz.webp" alt="Juiz Justino Prado">
-      <h2>A pauta continua!</h2>
+      <h2>Continue estudando</h2>
       <p id="pw-msg"></p>
       <button type="button" class="plano sel" data-plano="anual">
-        <span>Anual <span class="selo">33% mais barato</span><small>R$ 6,66 por mês</small></span>
+        <span>Anual<span class="selo">33% mais barato</span><small>R$ 6,66 por mês</small></span>
         <span class="preco">R$ 79,90</span>
       </button>
       <button type="button" class="plano" data-plano="mensal">
@@ -100,7 +108,7 @@
     pw.classList.remove('aberto');
     if (ok) {
       try { applyAreaFilter(); updateManifestInfo(); } catch (e) { /* segue */ }
-      faixa.firstChild.textContent = 'Versão de teste · assinatura de teste ativa, todos os casos liberados';
+      faixa.querySelector('.txt').textContent = 'Assinatura de teste ativa';
     }
   };
 
