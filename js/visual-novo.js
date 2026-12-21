@@ -1,0 +1,123 @@
+// Visual novo do Jurisplay: personagens desenhados no lugar do pixel art,
+// e, no modo de teste, a faixa de aviso e a tela de assinatura.
+(function () {
+  const HUMOR = { neutral: 'neutro', happy: 'feliz', angry: 'bravo', worried: 'preocupado', surprised: 'surpreso' };
+  const MULHERES = ['cliente_19', 'cliente_24', 'cliente_42', 'cliente_53', 'cliente_76'];
+  const HOMENS = ['cliente_21', 'cliente_28', 'cliente_35', 'cliente_58', 'cliente_70'];
+  const INSTITUICAO = /^(fazenda|empresa|confer|confedera|partido|sindicato|presidente|munic|uni[aã]o|estado|associa|minist|banco|governador|procurador|nome)/i;
+
+  function hash(t) { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+  function casoAtual() { try { return currentCase; } catch (e) { return null; } }
+
+  // Um cliente fixo para cada caso, escolhido pelo nome da parte autora.
+  function cliente() {
+    const c = casoAtual();
+    const nome = ((c && c.plaintiff) || '').trim();
+    const primeira = nome.split(/\s+/)[0] || '';
+    let lista;
+    if (/^dona$/i.test(primeira)) lista = ['cliente_53', 'cliente_76'];
+    else if (/^seu$/i.test(primeira)) lista = ['cliente_58', 'cliente_70'];
+    else if (!primeira || INSTITUICAO.test(primeira)) lista = MULHERES.concat(HOMENS);
+    else lista = /a$/i.test(primeira) ? MULHERES : HOMENS;
+    return lista[hash(nome) % lista.length];
+  }
+
+  window.renderCharacter = function (canvas, tipo, humor) {
+    if (!canvas) return;
+    const quem = tipo === 'judge' ? 'juiz' : tipo === 'defendant' ? 'advogado' : cliente();
+    let img = canvas.nextElementSibling;
+    if (!img || !img.classList.contains('char-img')) {
+      img = document.createElement('img');
+      img.className = 'char-img';
+      img.decoding = 'async';
+      canvas.after(img);
+    }
+    canvas.style.display = 'none';
+    img.src = 'img/personagens/' + quem + '/' + (HUMOR[humor] || 'neutro') + '.webp';
+    img.alt = quem === 'juiz' ? 'Juiz Justino Prado' : quem === 'advogado' ? 'Dr. Vicente Brecha' : 'Cliente';
+  };
+  window.renderJudge = function (canvas, humor) { window.renderCharacter(canvas, 'judge', humor); };
+
+  function trocarPixel() {
+    const m = document.getElementById('menu-jc');
+    if (m) window.renderCharacter(m, 'judge', 'neutral');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', trocarPixel);
+  else trocarPixel();
+
+  if (!window.JurisTeste) return;
+
+  // ── Modo de teste: faixa de aviso ──
+  const faixa = document.createElement('div');
+  faixa.id = 'teste-faixa';
+  faixa.innerHTML = 'Versão de teste do app · nada é cobrado<button type="button">Recomeçar teste</button>';
+  faixa.querySelector('button').onclick = () => window.JurisTesteZerar();
+  document.body.prepend(faixa);
+
+  // ── Atalho de teste: ver o jogo sem entrar na conta ──
+  const login = document.getElementById('s-login');
+  if (login) {
+    const b = document.createElement('button');
+    b.id = 'teste-visitante'; b.type = 'button';
+    b.textContent = 'Testar sem entrar na conta';
+    b.onclick = () => { showScreen('s-menu'); try { updateManifestInfo(); } catch (e) { /* segue */ } };
+    (login.querySelector('.pbox:last-of-type') || login).appendChild(b);
+  }
+
+  // ── Tela de assinatura ──
+  const pw = document.createElement('div');
+  pw.id = 'paywall';
+  pw.innerHTML = `
+    <div class="pw" role="dialog" aria-modal="true">
+      <img class="char-img" src="img/personagens/juiz/feliz.webp" alt="Juiz Justino Prado">
+      <h2>A pauta continua!</h2>
+      <p id="pw-msg"></p>
+      <button type="button" class="plano sel" data-plano="anual">
+        <span>Anual <span class="selo">33% mais barato</span><small>R$ 6,66 por mês</small></span>
+        <span class="preco">R$ 79,90</span>
+      </button>
+      <button type="button" class="plano" data-plano="mensal">
+        <span>Mensal<small>cancele quando quiser</small></span>
+        <span class="preco">R$ 9,90</span>
+      </button>
+      <button type="button" class="acao"></button>
+      <div class="aviso">Teste: nenhuma cobrança é feita.</div>
+      <button type="button" class="fechar">Agora não</button>
+    </div>`;
+  document.body.appendChild(pw);
+
+  let plano = 'anual';
+  const precos = { anual: 'R$ 79,90/ano', mensal: 'R$ 9,90/mês' };
+  function marcar(p) {
+    plano = p;
+    pw.querySelectorAll('.plano').forEach((b) => b.classList.toggle('sel', b.dataset.plano === p));
+    pw.querySelector('.acao').textContent = 'Assinar por ' + precos[p];
+  }
+  pw.querySelectorAll('.plano').forEach((b) => { b.onclick = () => marcar(b.dataset.plano); });
+  pw.querySelector('.fechar').onclick = () => pw.classList.remove('aberto');
+  pw.querySelector('.acao').onclick = async () => {
+    const ok = await JurisAcesso.assinar(plano);
+    pw.classList.remove('aberto');
+    if (ok) {
+      try { applyAreaFilter(); updateManifestInfo(); } catch (e) { /* segue */ }
+      faixa.firstChild.textContent = 'Versão de teste · assinatura de teste ativa, todos os casos liberados';
+    }
+  };
+
+  function abrirPaywall(p) {
+    const acabou = JurisAcesso.gratisRestantes() === 0;
+    pw.querySelector('#pw-msg').textContent = acabou
+      ? 'Você já jogou seus 2 casos grátis. Assine para liberar todos os casos e os novos de toda semana.'
+      : 'Assine para liberar todos os casos e os novos de toda semana.';
+    marcar(p || 'anual');
+    pw.classList.add('aberto');
+  }
+  window.abrirPaywall = abrirPaywall;
+  window.assinar = (p) => abrirPaywall(p);
+
+  // Depois dos 2 grátis, um caso novo pede a assinatura.
+  function bloqueado() { return !JurisAcesso.assinante() && JurisAcesso.gratisRestantes() === 0; }
+  const abrirOriginal = window.openCase, trocarOriginal = window.changeCase;
+  window.openCase = async function () { if (bloqueado()) return abrirPaywall(); return abrirOriginal.apply(this, arguments); };
+  window.changeCase = async function () { if (bloqueado()) return abrirPaywall(); return trocarOriginal.apply(this, arguments); };
+})();

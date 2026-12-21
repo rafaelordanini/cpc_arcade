@@ -14,7 +14,7 @@
 <meta property="twitter:title"  content="TRIBUNAL DOS PIXELS">
 <meta property="twitter:description" content="Você é o advogado! Tome decisões jurídicas reais a cada fase neste jogo de tribunal em pixel art.">
 <meta property="twitter:image"  content="https://cpc-arcade.vercel.app/image.png">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
   <!-- Favicon padrão -->
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
 
@@ -74,17 +74,17 @@ body{animation:flicker 10s infinite}
 .pbox-red::before,.pbox-red::after{border-color:var(--orange)}
 
 /* ── MENU ────────────────────────────────────────── */
-.logo-l1{font-family:var(--ui);font-size:clamp(13px,3vw,21px);color:var(--yellow);
-  text-shadow:0 0 10px var(--yellow),0 0 22px var(--yellow);letter-spacing:4px;display:block}
-.logo-l2{font-family:var(--ui);font-size:clamp(9px,2vw,14px);color:var(--cyan);
-  letter-spacing:8px;display:block;margin-top:6px}
-.hi-score-lbl{font-family:var(--ui);font-size:9px;color:var(--orange);
-  letter-spacing:3px;animation:glowPulse 2.2s ease infinite}
-.blink-lbl{font-family:var(--ui);font-size:10px;color:var(--yellow);
-  letter-spacing:3px;animation:blink 1.1s step-start infinite}
-.btn-start{font-family:var(--ui);font-size:clamp(10px,2vw,13px);
+.logo-l1{font-family:var(--ui);font-size:clamp(19px,3vw,30px);color:var(--yellow);
+  text-shadow:0 0 10px var(--yellow),0 0 22px var(--yellow);letter-spacing:1.0px;display:block}
+.logo-l2{font-family:var(--ui);font-size:clamp(13px,2vw,20px);color:var(--cyan);
+  letter-spacing:2.0px;display:block;margin-top:6px}
+.hi-score-lbl{font-family:var(--ui);font-size:13px;color:var(--orange);
+  letter-spacing:0.8px;animation:glowPulse 2.2s ease infinite}
+.blink-lbl{font-family:var(--ui);font-size:14px;color:var(--yellow);
+  letter-spacing:0.8px;animation:blink 1.1s step-start infinite}
+.btn-start{font-family:var(--ui);font-size:clamp(14px,2vw,19px);
   background:var(--green);color:#000;border:none;padding:15px 30px;
-  cursor:pointer;letter-spacing:2px;box-shadow:4px 4px 0 rgba(0,255,65,.4);transition:all .15s}
+  cursor:pointer;letter-spacing:0.5px;box-shadow:4px 4px 0 rgba(0,255,65,.4);transition:all .15s}
 .btn-start:disabled{background:var(--muted);color:#222;cursor:not-allowed;box-shadow:none}
 .btn-start:not(:disabled):hover{background:var(--yellow);transform:translate(-2px,-2px);
   box-shadow:6px 6px 0 rgba(255,255,0,.4)}
@@ -93,7 +93,7 @@ body{animation:flicker 10s infinite}
 /* ── PERSONAGENS ─────────────────────────────────── */
 .char-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
 .char-canvas{image-rendering:pixelated;image-rendering:crisp-edges;width:112px;height:168px}
-.char-label{font-family:var(--ui);font-size:7px;color:var(--muted);letter-spacing:2px;
+.char-label{font-family:var(--ui);font-size:12px;color:var(--muted);letter-spacing:0.5px;
   text-align:center;max-width:120px}
 .char-wrap.bob-anim   canvas{animation:judgeBob   1.4s ease-in-out infinite}
 .char-wrap.jump-anim  canvas{animation:judgeJump  .8s ease both}
@@ -104,56 +104,56 @@ body{animation:flicker 10s infinite}
 .hud{display:flex;align-items:center;gap:8px;background:#000;
   border:2px solid var(--green);padding:8px 12px;margin-bottom:14px;
   position:sticky;top:6px;z-index:80;box-shadow:0 0 14px rgba(0,255,65,.28)}
-.hud-btn{font-family:var(--ui);font-size:8px;background:transparent;
+.hud-btn{font-family:var(--ui);font-size:12px;background:transparent;
   color:var(--muted);border:2px solid var(--muted);padding:7px 10px;
   cursor:pointer;flex-shrink:0;transition:all .15s}
 .hud-btn:hover{border-color:var(--red);color:var(--red);text-shadow:0 0 8px var(--red)}
 .hud-sep{width:1px;height:28px;background:rgba(0,255,65,.3);flex-shrink:0}
 .hud-item{text-align:center;flex-shrink:0}
-.hud-lbl{font-size:6px;color:var(--muted);letter-spacing:1px;margin-bottom:3px}
+.hud-lbl{font-size:12px;color:var(--muted);letter-spacing:0.2px;margin-bottom:3px}
 .hud-val{font-size:15px;color:var(--yellow)}
 .hud-mid{flex:1;min-width:0}
 .prog-track{height:7px;background:#111;border:1px solid var(--green);overflow:hidden}
 .prog-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));
   transition:width .5s steps(10)}
-.prog-lbl{font-size:6px;color:var(--muted);text-align:center;margin-top:3px;letter-spacing:1px}
+.prog-lbl{font-size:12px;color:var(--muted);text-align:center;margin-top:3px;letter-spacing:0.2px}
 
 /* ── LOADING ─────────────────────────────────────── */
-.load-icon{font-size:2.6rem;animation:loadPulse 1s ease-in-out infinite;
+.load-icon{font-size:34px;animation:loadPulse 1s ease-in-out infinite;
   display:block;text-align:center;margin-bottom:14px}
 .load-bar{height:12px;background:#111;border:2px solid var(--green);overflow:hidden;margin:14px 0}
 .load-bar-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));
   animation:loadScroll 1.4s linear infinite}
 
 /* ── INTRO DO CASO ───────────────────────────────── */
-.case-icon-big{font-size:2.6rem;display:block;text-align:center;margin-bottom:8px}
-.case-title-big{font-family:var(--ui);font-size:clamp(11px,2.2vw,16px);color:var(--yellow);
-  text-shadow:0 0 8px var(--yellow);letter-spacing:2px;margin-bottom:6px;
+.case-icon-big{font-size:34px;display:block;text-align:center;margin-bottom:8px}
+.case-title-big{font-family:var(--ui);font-size:clamp(16px,2.2vw,23px);color:var(--yellow);
+  text-shadow:0 0 8px var(--yellow);letter-spacing:0.5px;margin-bottom:6px;
   line-height:1.6;text-align:center}
-.case-area-tag{font-family:var(--ui);font-size:7px;color:var(--cyan);
-  letter-spacing:1px;line-height:2;text-align:center}
+.case-area-tag{font-family:var(--ui);font-size:12px;color:var(--cyan);
+  letter-spacing:0.2px;line-height:2;text-align:center}
 .parties-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 @media(max-width:440px){.parties-row{grid-template-columns:1fr}}
 .party-chip{padding:10px 12px}
-.party-chip b{font-family:var(--ui);font-size:7px;display:block;margin-bottom:5px;letter-spacing:1px}
-.party-chip p{font-family:var(--body);font-size:20px;line-height:1.55}
+.party-chip b{font-family:var(--ui);font-size:12px;display:block;margin-bottom:5px;letter-spacing:0.2px}
+.party-chip p{font-family:var(--body);font-size:16px;line-height:1.55}
 .party-autora{border:2px solid rgba(0,255,255,.55);background:rgba(0,255,255,.03)}
 .party-autora b,.party-autora p{color:var(--cyan)}
 .party-re{border:2px solid rgba(255,136,0,.55);background:rgba(255,136,0,.03)}
 .party-re b,.party-re p{color:var(--orange)}
-.intro-txt{font-family:var(--body);font-size:21px;color:var(--white);line-height:1.65;white-space:pre-line}
+.intro-txt{font-family:var(--body);font-size:17px;color:var(--white);line-height:1.65;white-space:pre-line}
 
 /* ── TRILHA DE FASES ─────────────────────────────── */
 .phase-trail{display:flex;align-items:flex-start;justify-content:center;padding:4px 0}
 .pt-step{display:flex;flex-direction:column;align-items:center;gap:5px}
 .pt-dot{width:30px;height:30px;border:2px solid var(--muted);color:var(--muted);
   display:flex;align-items:center;justify-content:center;
-  font-family:var(--ui);font-size:9px;flex-shrink:0}
+  font-family:var(--ui);font-size:13px;flex-shrink:0}
 .pt-step.done   .pt-dot{border-color:var(--green);color:var(--green);background:rgba(0,255,65,.07)}
 .pt-step.active .pt-dot{border-color:var(--yellow);color:var(--yellow);
   background:rgba(255,255,0,.07);animation:dotPulse 1.5s ease infinite}
-.pt-lbl{font-family:var(--ui);font-size:5px;color:var(--muted);
-  letter-spacing:.5px;text-align:center;max-width:64px;line-height:1.5}
+.pt-lbl{font-family:var(--ui);font-size:12px;color:var(--muted);
+  letter-spacing:0.1px;text-align:center;max-width:64px;line-height:1.5}
 .pt-step.done   .pt-lbl{color:var(--green)}
 .pt-step.active .pt-lbl{color:var(--yellow)}
 .pt-connector{flex:1;height:2px;background:rgba(100,100,100,.3);
@@ -162,41 +162,41 @@ body{animation:flicker 10s infinite}
 
 /* ── FASE — HEADER ───────────────────────────────── */
 .phase-hdr{display:flex;align-items:center;gap:14px}
-.phase-badge{font-family:var(--ui);font-size:7px;letter-spacing:1px;
+.phase-badge{font-family:var(--ui);font-size:12px;letter-spacing:0.2px;
   border:1px solid;padding:3px 8px;text-align:center;margin-top:6px}
 .phase-info{flex:1}
-.phase-case-lbl{font-family:var(--ui);font-size:7px;color:var(--muted);letter-spacing:1px;margin-bottom:5px}
-.phase-name-lbl{font-family:var(--ui);font-size:clamp(9px,2vw,12px);color:var(--yellow);
-  letter-spacing:2px;line-height:1.7}
+.phase-case-lbl{font-family:var(--ui);font-size:12px;color:var(--muted);letter-spacing:0.2px;margin-bottom:5px}
+.phase-name-lbl{font-family:var(--ui);font-size:clamp(13px,2vw,17px);color:var(--yellow);
+  letter-spacing:0.5px;line-height:1.7}
 
 /* ── NARRATIVA ───────────────────────────────────── */
-.sec-lbl{font-family:var(--ui);font-size:8px;letter-spacing:2px;margin-bottom:10px}
-.narrative-txt{font-family:var(--body);font-size:21px;color:var(--white);line-height:1.65;white-space:pre-line}
+.sec-lbl{font-family:var(--ui);font-size:12px;letter-spacing:0.5px;margin-bottom:10px}
+.narrative-txt{font-family:var(--body);font-size:17px;color:var(--white);line-height:1.65;white-space:pre-line}
 
 /* ── DIÁLOGO RPG ─────────────────────────────────── */
 .dialogue-wrap{margin:0 0 14px;animation:slideLeft .4s ease both}
 .dialogue-box{border:2px solid;padding:14px 16px;background:var(--panel)}
 .db-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.db-icon{font-size:1.1rem;flex-shrink:0}
-.db-name{font-family:var(--ui);font-size:7px;letter-spacing:1px}
-.db-text{font-family:var(--body);font-size:19px;color:var(--white);line-height:1.5;font-style:italic}
+.db-icon{font-size:15px;flex-shrink:0}
+.db-name{font-family:var(--ui);font-size:12px;letter-spacing:0.2px}
+.db-text{font-family:var(--body);font-size:16px;color:var(--white);line-height:1.5;font-style:italic}
 
 /* ── OPÇÕES ──────────────────────────────────────── */
-.question-lbl{font-family:var(--ui);font-size:8px;color:var(--yellow);letter-spacing:2px;margin-bottom:10px}
-.question-txt{font-family:var(--body);font-size:22px;color:var(--white);line-height:1.5}
+.question-lbl{font-family:var(--ui);font-size:12px;color:var(--yellow);letter-spacing:0.5px;margin-bottom:10px}
+.question-txt{font-family:var(--body);font-size:18px;color:var(--white);line-height:1.5}
 .options{display:grid;gap:8px;margin-top:4px}
 .opt{display:flex;align-items:flex-start;gap:12px;background:#000;
   border:2px solid rgba(100,100,100,.45);padding:13px 14px;cursor:pointer;transition:all .15s}
 .opt:hover{border-color:var(--yellow);background:rgba(255,255,0,.04)}
 .opt:hover .opt-letter,.opt:hover .opt-cur{color:var(--yellow);border-color:var(--yellow)}
 .opt:hover .opt-cur{opacity:1}
-.opt-cur{font-family:var(--ui);font-size:11px;color:var(--yellow);
+.opt-cur{font-family:var(--ui);font-size:16px;color:var(--yellow);
   opacity:0;flex-shrink:0;margin-top:4px;transition:opacity .1s}
-.opt-letter{font-family:var(--ui);font-size:12px;color:var(--muted);
+.opt-letter{font-family:var(--ui);font-size:17px;color:var(--muted);
   border:2px solid rgba(100,100,100,.45);min-width:30px;height:30px;
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;margin-top:2px;transition:all .15s}
-.opt-text{font-family:var(--body);font-size:20px;color:var(--dim);line-height:1.5;padding-top:3px}
+.opt-text{font-family:var(--body);font-size:16px;color:var(--dim);line-height:1.5;padding-top:3px}
 .opt.correct{border-color:var(--green);background:rgba(0,255,65,.07);animation:flashGreen .5s ease}
 .opt.correct .opt-letter{color:var(--green);border-color:var(--green)}
 .opt.correct .opt-text{color:var(--green)}
@@ -208,28 +208,28 @@ body{animation:flicker 10s infinite}
 .opt.disabled:not(.correct):not(.wrong){opacity:.45}
 
 /* ── RESULTADO IMEDIATO ──────────────────────────── */
-.result-icon{font-size:1.9rem;margin-bottom:6px}
-.result-title{font-family:var(--ui);font-size:clamp(12px,2.5vw,17px);letter-spacing:3px;
+.result-icon{font-size:25px;margin-bottom:6px}
+.result-title{font-family:var(--ui);font-size:clamp(17px,2.5vw,25px);letter-spacing:0.8px;
   margin-bottom:6px;animation:textPop .4s ease both}
-.result-pts{font-family:var(--ui);font-size:10px;color:var(--yellow);margin-top:6px;letter-spacing:2px}
+.result-pts{font-family:var(--ui);font-size:14px;color:var(--yellow);margin-top:6px;letter-spacing:0.5px}
 .stars-wrap{position:relative;height:32px;margin:6px 0}
-.star-pop{position:absolute;font-size:20px;animation:starPop .8s ease both}
+.star-pop{position:absolute;font-size:16px;animation:starPop .8s ease both}
 
 /* ── FUNDAMENTO ──────────────────────────────────── */
-.explain-txt{font-family:var(--body);font-size:20px;color:var(--white);line-height:1.65;white-space:pre-line}
-.refs-lbl{font-family:var(--ui);font-size:7px;color:var(--muted);letter-spacing:1px;margin:12px 0 7px}
+.explain-txt{font-family:var(--body);font-size:16px;color:var(--white);line-height:1.65;white-space:pre-line}
+.refs-lbl{font-family:var(--ui);font-size:12px;color:var(--muted);letter-spacing:0.2px;margin:12px 0 7px}
 .ref-chip{font-family:var(--ui);display:inline-block;border:1px solid rgba(0,255,255,.35);
-  color:var(--cyan);padding:4px 9px;font-size:7px;margin:2px;letter-spacing:1px}
+  color:var(--cyan);padding:4px 9px;font-size:12px;margin:2px;letter-spacing:0.2px}
 
 /* ── PONTE NARRATIVA ─────────────────────────────── */
 .bridge-panel{border:2px solid rgba(255,255,0,.28);background:rgba(255,255,0,.03);padding:14px 16px;margin-top:12px}
-.bridge-lbl{font-family:var(--ui);font-size:7px;color:var(--yellow);letter-spacing:2px;margin-bottom:10px;opacity:.8}
-.bridge-txt{font-family:var(--body);font-size:20px;color:var(--dim);line-height:1.6}
+.bridge-lbl{font-family:var(--ui);font-size:12px;color:var(--yellow);letter-spacing:0.5px;margin-bottom:10px;opacity:.8}
+.bridge-txt{font-family:var(--body);font-size:16px;color:var(--dim);line-height:1.6}
 
 /* ── BOTÕES ──────────────────────────────────────── */
 .action-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.btn-px{font-family:var(--ui);font-size:9px;background:transparent;
-  border:2px solid;padding:11px 17px;cursor:pointer;letter-spacing:1px;transition:all .15s}
+.btn-px{font-family:var(--ui);font-size:13px;background:transparent;
+  border:2px solid;padding:11px 17px;cursor:pointer;letter-spacing:0.2px;transition:all .15s}
 .btn-px:active{transform:translate(2px,2px)}
 .btn-green {border-color:var(--green); color:var(--green); box-shadow:3px 3px 0 rgba(0,255,65,.28)}
 .btn-green:hover {background:var(--green); color:#000;transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(0,255,65,.4)}
@@ -243,10 +243,10 @@ body{animation:flicker 10s infinite}
 /* ── RESULTADO DO CASO ───────────────────────────── */
 .score-box{border:3px solid var(--yellow);padding:16px 28px;display:inline-block;
   margin:10px 0;box-shadow:0 0 20px rgba(255,255,0,.28)}
-.score-big{font-family:var(--ui);font-size:clamp(28px,6vw,46px);animation:rainbow 2s linear infinite}
-.score-lbl{font-family:var(--ui);font-size:8px;color:var(--muted);letter-spacing:2px;margin-top:6px}
+.score-big{font-family:var(--ui);font-size:clamp(41px,6vw,67px);animation:rainbow 2s linear infinite}
+.score-lbl{font-family:var(--ui);font-size:12px;color:var(--muted);letter-spacing:0.5px;margin-top:6px}
 .phase-result-row{display:flex;align-items:center;gap:10px;font-family:var(--body);
-  font-size:19px;padding:8px 0;border-bottom:1px solid #0d0d0d;line-height:1.4}
+  font-size:16px;padding:8px 0;border-bottom:1px solid #0d0d0d;line-height:1.4}
 
 /* ── MODAL ───────────────────────────────────────── */
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);
@@ -259,9 +259,9 @@ body{animation:flicker 10s infinite}
   border-color:var(--yellow);border-style:solid}
 .modal-box::before{top:-2px;left:-2px;border-width:3px 0 0 3px}
 .modal-box::after{bottom:-2px;right:-2px;border-width:0 3px 3px 0}
-.modal-icon{font-size:2rem;margin-bottom:12px}
-.modal-title{font-family:var(--ui);font-size:13px;color:var(--red);margin-bottom:12px;letter-spacing:2px}
-.modal-msg{font-family:var(--body);font-size:21px;color:var(--dim);line-height:1.6;margin-bottom:20px}
+.modal-icon{font-size:26px;margin-bottom:12px}
+.modal-title{font-family:var(--ui);font-size:19px;color:var(--red);margin-bottom:12px;letter-spacing:0.5px}
+.modal-msg{font-family:var(--body);font-size:17px;color:var(--dim);line-height:1.6;margin-bottom:20px}
 .modal-msg strong{color:var(--yellow)}
 
 /* ── MISC ────────────────────────────────────────── */
@@ -282,10 +282,10 @@ body{animation:flicker 10s infinite}
 }
 
 .filter-label {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 0.55rem;
+  font-family: var(--ui);
+  font-size: 13px;
   color: var(--yellow);
-  letter-spacing: 1px;
+  letter-spacing:0.2px;
   margin-bottom: 14px;
   text-shadow: 0 0 8px var(--yellow);
 }
@@ -299,8 +299,8 @@ body{animation:flicker 10s infinite}
 }
 
 .filter-btn {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 0.42rem;
+  font-family: var(--ui);
+  font-size: 12px;
   padding: 8px 10px;
   border: 2px solid var(--gray);
   background: transparent;
@@ -308,7 +308,7 @@ body{animation:flicker 10s infinite}
   cursor: pointer;
   border-radius: 4px;
   transition: all 0.2s ease;
-  letter-spacing: 0.5px;
+  letter-spacing:0.1px;
   white-space: nowrap;
 }
 
@@ -338,8 +338,8 @@ body{animation:flicker 10s infinite}
 }
 
 .filter-count {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 0.45rem;
+  font-family: var(--ui);
+  font-size: 12px;
   color: var(--cyan, #00eeff);
   min-height: 1.2em;
   transition: all 0.3s ease;
@@ -356,19 +356,20 @@ body{animation:flicker 10s infinite}
   
 
 /* ── CONTA / LOGIN ───────────────────────────────── */
-.login-field{display:block;width:100%;font-family:var(--body);font-size:22px;background:#000;
+.login-field{display:block;width:100%;font-family:var(--body);font-size:18px;background:#000;
   color:var(--white);border:2px solid var(--cyan);padding:10px 12px;margin:6px 0 14px;outline:none}
 .login-field:focus{border-color:var(--yellow)}
-.login-lbl{font-family:var(--ui);font-size:8px;color:var(--cyan);letter-spacing:2px}
-.login-msg{font-family:var(--body);font-size:20px;min-height:28px;margin-top:10px;line-height:1.4}
+.login-lbl{font-family:var(--ui);font-size:12px;color:var(--cyan);letter-spacing:0.5px}
+.login-msg{font-family:var(--body);font-size:16px;min-height:28px;margin-top:10px;line-height:1.4}
 .login-msg-erro{color:var(--red)}
 .login-msg-ok{color:var(--green)}
-.login-link{background:none;border:none;font-family:var(--ui);font-size:8px;color:var(--muted);
-  cursor:pointer;letter-spacing:1px;margin-top:14px;text-decoration:underline}
+.login-link{background:none;border:none;font-family:var(--ui);font-size:12px;color:var(--muted);
+  cursor:pointer;letter-spacing:0.2px;margin-top:14px;text-decoration:underline}
 .login-link:hover{color:var(--yellow)}
-#conta-bar{display:none;font-family:var(--body);font-size:18px;color:var(--muted);text-align:center;margin-top:10px}
+#conta-bar{display:none;font-family:var(--body);font-size:15px;color:var(--muted);text-align:center;margin-top:10px}
 #conta-bar .login-link{margin:6px 8px 0}
 </style>
+<link rel="stylesheet" href="css/visual-novo.css">
 </head>
 
 <body>
@@ -450,11 +451,11 @@ body{animation:flicker 10s infinite}
 
   
       
-      <div style="font-family:var(--ui);font-size:9px;color:var(--cyan);letter-spacing:2px;margin-bottom:12px">
+      <div style="font-family:var(--ui);font-size:13px;color:var(--cyan);letter-spacing:0.5px;margin-bottom:12px">
     
         ◄ COMO FUNCIONA ►
       </div>
-      <div style="font-family:var(--body);font-size:20px;color:var(--dim);line-height:1.85">
+      <div style="font-family:var(--body);font-size:16px;color:var(--dim);line-height:1.85">
         Cada sessão apresenta <span style="color:var(--yellow)">1 caso</span> com
         <span style="color:var(--yellow)">3 a 5 fases</span> encadeadas.
         Você pode ser o <span style="color:var(--cyan)">advogado, o promotor ou o juiz</span> —
@@ -464,11 +465,11 @@ body{animation:flicker 10s infinite}
         Ao final, retorna ao menu para um novo caso.
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
-        <div style="font-family:var(--ui);font-size:8px;line-height:2.4;
+        <div style="font-family:var(--ui);font-size:12px;line-height:2.4;
              border:1px solid rgba(0,255,65,.3);padding:10px">
           ✓ <span style="color:var(--green)">ACERTO</span><br>+10 PONTOS
         </div>
-        <div style="font-family:var(--ui);font-size:8px;line-height:2.4;
+        <div style="font-family:var(--ui);font-size:12px;line-height:2.4;
              border:1px solid rgba(255,60,60,.3);padding:10px">
           ✗ <span style="color:var(--red)">ERRO</span><br>VER FUNDAMENTO
         </div>
@@ -476,7 +477,7 @@ body{animation:flicker 10s infinite}
     </div>
 
     <div class="pbox" style="text-align:center;padding:14px">
-      <div id="manifest-info" style="font-family:var(--body);font-size:20px;color:var(--muted);line-height:1.8">
+      <div id="manifest-info" style="font-family:var(--body);font-size:16px;color:var(--muted);line-height:1.8">
         ⏳ Carregando casos...
       </div>
     </div>
@@ -547,7 +548,7 @@ body{animation:flicker 10s infinite}
   </div>
 </div>
 
-<script src="js/casos.js"></script>
+<script src="js/teste.js"></script><script src="js/casos.js"></script>
 <script src="js/acesso.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════
@@ -837,7 +838,7 @@ applyAreaFilter();
   } catch(e) {
     console.error('[TRIBUNAL]', e);
     document.getElementById('manifest-info').innerHTML =
-      `<span style="color:var(--red);font-size:17px">
+      `<span style="color:var(--red);font-size:15px">
         ⚠ Execute em servidor web:<br>
         <span style="color:var(--yellow)">python -m http.server 8000</span><br>
         ou use o Live Server do VS Code.
@@ -856,7 +857,7 @@ function updateManifestInfo() {
       `<br><span style="color:var(--yellow)">${JurisAcesso.gratisRestantes()} de ${JurisAcesso.CASOS_GRATIS} casos grátis restantes</span>
        <br><button class="btn-start" style="margin-top:8px" onclick="assinar('mensal')">ASSINAR · R$ 9,90/MÊS</button>
        <button class="btn-start" style="margin-top:8px" onclick="assinar('anual')">ASSINAR · R$ 79,90/ANO</button>
-       <br><a href="#" onclick="restaurarCompra();return false" style="color:var(--muted);font-size:16px">Já assino: restaurar assinatura</a>`);
+       <br><a href="#" onclick="restaurarCompra();return false" style="color:var(--muted);font-size:15px">Já assino: restaurar assinatura</a>`);
 }
 
 async function assinar(plano) {
@@ -992,11 +993,11 @@ function renderLoading(file) {
   document.getElementById('game-body').innerHTML = `
     <div class="pbox pbox-yellow" style="text-align:center;padding:44px 24px">
       <div class="load-icon">⚖</div>
-      <div style="font-family:var(--ui);font-size:10px;color:var(--cyan);letter-spacing:3px;margin-bottom:16px">
+      <div style="font-family:var(--ui);font-size:14px;color:var(--cyan);letter-spacing:0.8px;margin-bottom:16px">
         CARREGANDO CASO...
       </div>
       <div class="load-bar"><div class="load-bar-fill"></div></div>
-      <div style="font-family:var(--body);font-size:18px;color:var(--muted);margin-top:10px">
+      <div style="font-family:var(--body);font-size:15px;color:var(--muted);margin-top:10px">
         Consultando: ${file||'...'}
       </div>
     </div>`;
@@ -1008,8 +1009,8 @@ function renderLoading(file) {
 function renderError(msg) {
   document.getElementById('game-body').innerHTML = `
     <div class="pbox pbox-red" style="text-align:center;padding:30px">
-      <div style="font-size:2rem;margin-bottom:12px">⚠️</div>
-      <div style="font-family:var(--body);font-size:21px;color:var(--red);line-height:1.7">${msg}</div>
+      <div style="font-size:26px;margin-bottom:12px">⚠️</div>
+      <div style="font-family:var(--body);font-size:17px;color:var(--red);line-height:1.7">${msg}</div>
     </div>
     <div class="action-row">
       <button class="btn-px btn-yellow" onclick="openCase()">TENTAR OUTRO</button>
@@ -1036,7 +1037,7 @@ function renderIntro() {
 
   document.getElementById('game-body').innerHTML = `
     <div class="pbox pbox-yellow" style="text-align:center">
-      <div style="font-family:var(--ui);font-size:7px;color:var(--muted);letter-spacing:2px;margin-bottom:10px">
+      <div style="font-family:var(--ui);font-size:12px;color:var(--muted);letter-spacing:0.5px;margin-bottom:10px">
         ◄ CASO SELECIONADO ►
       </div>
       <div style="margin-bottom:12px">
@@ -1058,7 +1059,7 @@ function renderIntro() {
           <b>🛡 PARTE RÉ</b><p>${c.defendant}</p>
         </div>
       </div>
-      <div style="margin-top:10px;font-family:var(--ui);font-size:8px;color:var(--muted);letter-spacing:1px">
+      <div style="margin-top:10px;font-family:var(--ui);font-size:12px;color:var(--muted);letter-spacing:0.2px">
         ${c.phases.length} FASE${c.phases.length>1?'S':''} &nbsp;·&nbsp; ATÉ ${c.phases.length*10} PONTOS
       </div>
     </div>
@@ -1069,14 +1070,14 @@ function renderIntro() {
     </div>
 
     <div class="action-row" style="margin-top:16px">
-      <button class="btn-px btn-green" onclick="startCase()" style="font-size:11px;padding:14px 24px">
+      <button class="btn-px btn-green" onclick="startCase()" style="font-size:16px;padding:14px 24px">
         ► INICIAR CASO
       </button>
       ${canChange ? `<button class="btn-px btn-yellow" onclick="changeCase()">🔀 MUDAR CASO</button>` : ''}
       <button class="btn-px btn-muted" onclick="confirmExit()">🏠 MENU</button>
     </div>
 
-    <div style="text-align:center;margin-top:12px;font-family:var(--body);font-size:18px;color:var(--muted)">
+    <div style="text-align:center;margin-top:12px;font-family:var(--body);font-size:15px;color:var(--muted)">
       ${sessionPlayed.size > 0
         ? `${sessionPlayed.size} caso${sessionPlayed.size>1?'s':''} jogado${sessionPlayed.size>1?'s':''} nesta sessão`
         : 'Primeiro caso da sessão'}
@@ -1280,9 +1281,9 @@ function pick(sel) {
       <div class="result-title" style="color:${ok?'var(--green)':'var(--red)'}">
         ${ok ? 'DECISÃO CORRETA!' : 'DECISÃO INCORRETA'}
       </div>
-      <div style="font-family:var(--body);font-size:20px;color:var(--dim);margin-top:4px">
+      <div style="font-family:var(--body);font-size:16px;color:var(--dim);margin-top:4px">
         ${ok ? 'EXCELENTE ANÁLISE JURÍDICA!'
-             : `Resposta correta: <span style="color:var(--yellow);font-family:var(--ui);font-size:12px">[${letters[correctShuffledIdx]}]</span>`}
+             : `Resposta correta: <span style="color:var(--yellow);font-family:var(--ui);font-size:17px">[${letters[correctShuffledIdx]}]</span>`}
              
       </div>
       ${ok ? `<div class="result-pts">+ 10 PONTOS !!!</div>` : ''}
@@ -1361,9 +1362,9 @@ function renderResult() {
     return `
       <div class="phase-result-row">
         <div style="width:9px;height:9px;background:${ok?'var(--green)':'var(--red)'};flex-shrink:0"></div>
-        <span style="font-family:var(--ui);font-size:9px">${ph.stepIcon}</span>
+        <span style="font-family:var(--ui);font-size:13px">${ph.stepIcon}</span>
         <span style="color:var(--dim);flex:1">FASE ${i+1}: ${ph.stepLabel}</span>
-        <span style="font-family:var(--ui);font-size:9px;color:${ok?'var(--green)':'var(--red)'}">
+        <span style="font-family:var(--ui);font-size:13px;color:${ok?'var(--green)':'var(--red)'}">
           ${ok?'+10':'+0'}
         </span>
       </div>`;
@@ -1387,17 +1388,17 @@ function renderResult() {
       </div>
 
       <div class="pbox pbox-yellow" style="text-align:center">
-        <div style="font-size:2.8rem;margin-bottom:8px">${medal}</div>
-        <div style="font-family:var(--ui);font-size:clamp(11px,2.5vw,16px);color:var(--yellow);
-             letter-spacing:3px;margin-bottom:6px;animation:textPop .4s ease both">${title}</div>
-        <div style="font-family:var(--body);font-size:20px;color:var(--dim);margin-bottom:14px">${msg}</div>
+        <div style="font-size:37px;margin-bottom:8px">${medal}</div>
+        <div style="font-family:var(--ui);font-size:clamp(16px,2.5vw,23px);color:var(--yellow);
+             letter-spacing:0.8px;margin-bottom:6px;animation:textPop .4s ease both">${title}</div>
+        <div style="font-family:var(--body);font-size:16px;color:var(--dim);margin-bottom:14px">${msg}</div>
         <div class="score-box">
           <div class="score-big">${String(GS.score).padStart(3,'0')}</div>
           <div class="score-lbl">PONTOS &nbsp;·&nbsp; ${GS.hits}/${GS.total} ACERTOS</div>
         </div>
         ${isNewHi ? `
-          <div style="font-family:var(--ui);font-size:8px;color:var(--orange);
-               letter-spacing:2px;margin-top:10px;animation:glowPulse 1.5s ease infinite">
+          <div style="font-family:var(--ui);font-size:12px;color:var(--orange);
+               letter-spacing:0.5px;margin-top:10px;animation:glowPulse 1.5s ease infinite">
             ★ NOVO HI-SCORE! ★
           </div>` : ''}
       </div>
@@ -1407,32 +1408,32 @@ function renderResult() {
         ${phasesHTML}
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;text-align:center">
           <div style="border:2px solid rgba(100,100,100,.35);padding:10px">
-            <div style="font-family:var(--ui);font-size:20px;color:var(--green)">${GS.hits}</div>
-            <div style="font-family:var(--ui);font-size:6px;color:var(--muted);margin-top:4px">ACERTOS</div>
+            <div style="font-family:var(--ui);font-size:29px;color:var(--green)">${GS.hits}</div>
+            <div style="font-family:var(--ui);font-size:12px;color:var(--muted);margin-top:4px">ACERTOS</div>
           </div>
           <div style="border:2px solid rgba(100,100,100,.35);padding:10px">
-            <div style="font-family:var(--ui);font-size:20px;color:var(--red)">${errors}</div>
-            <div style="font-family:var(--ui);font-size:6px;color:var(--muted);margin-top:4px">ERROS</div>
+            <div style="font-family:var(--ui);font-size:29px;color:var(--red)">${errors}</div>
+            <div style="font-family:var(--ui);font-size:12px;color:var(--muted);margin-top:4px">ERROS</div>
           </div>
           <div style="border:2px solid rgba(100,100,100,.35);padding:10px">
-            <div style="font-family:var(--ui);font-size:20px;color:var(--cyan)">${pct.toFixed(0)}%</div>
-            <div style="font-family:var(--ui);font-size:6px;color:var(--muted);margin-top:4px">APROVEIT.</div>
+            <div style="font-family:var(--ui);font-size:29px;color:var(--cyan)">${pct.toFixed(0)}%</div>
+            <div style="font-family:var(--ui);font-size:12px;color:var(--muted);margin-top:4px">APROVEIT.</div>
           </div>
         </div>
       </div>
 
       <div class="action-row">
         ${nextAvailable
-          ? `<button class="btn-px btn-yellow" onclick="openCase()" style="font-size:10px">🔀 PRÓXIMO CASO</button>`
+          ? `<button class="btn-px btn-yellow" onclick="openCase()" style="font-size:14px">🔀 PRÓXIMO CASO</button>`
           : ''}
-        <button class="btn-px btn-green" onclick="loadCase(currentFile)" style="font-size:10px">
+        <button class="btn-px btn-green" onclick="loadCase(currentFile)" style="font-size:14px">
           🔄 REVER CASO
         </button>
         <button class="btn-px btn-cyan" onclick="confirmExit()">🏠 MENU</button>
       </div>
 
-      <div style="text-align:center;margin-top:14px;font-family:var(--ui);font-size:7px;
-           color:var(--muted);letter-spacing:2px;line-height:2">
+      <div style="text-align:center;margin-top:14px;font-family:var(--ui);font-size:12px;
+           color:var(--muted);letter-spacing:0.5px;line-height:2">
         HI-SCORE: ${String(hiScore).padStart(3,'0')}
         &nbsp;·&nbsp; SESSÃO: ${sessionPlayed.size}/${manifest.length} CASOS
       </div>
@@ -1509,6 +1510,7 @@ function updateFilterCount() {
   
 </script>
 <script type="module" src="js/conta.js"></script>
+<script src="js/visual-novo.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 
 <style>
@@ -1518,7 +1520,7 @@ function updateFilterCount() {
   }
   .entrada-footer p {
     color: #555555;
-    font-size: 0.5rem;
+    font-size: 12px;
     letter-spacing: 0.02em;
     font-family: sans-serif;
   }

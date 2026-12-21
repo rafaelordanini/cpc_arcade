@@ -17,7 +17,7 @@
   };
   const CASOS_GRATIS = 2;
 
-  const noApp = !!(window.JurisCasos && window.JurisCasos.noApp);
+  const noApp = !!(window.JurisCasos && window.JurisCasos.noApp) || !!window.JurisTeste;
 
   function ler(chave, padrao) {
     try { const t = localStorage.getItem(chave); return t ? JSON.parse(t) : padrao; } catch (e) { return padrao; }
