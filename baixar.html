@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baixar o Jurisplay</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('jp:tema')||'clara'}catch(e){document.documentElement.dataset.tema='clara'}</script>
+<link rel="stylesheet" href="/css/site.css">
+<script>
+  // Endereço de cada loja. Quando o app for publicado, cole aqui os links
+  // e o QR code passa a abrir a loja certa no celular de quem leu.
+  var LOJAS = { ios: '', android: '' };
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var android = /Android/i.test(ua);
+  var destino = ios ? LOJAS.ios : android ? LOJAS.android : '';
+  if (destino) location.replace(destino);
+</script>
+</head>
+<body>
+<main class="caixa secao" style="text-align:center;max-width:560px">
+  <img class="rosto grande" src="/img/personagens/juiz/feliz.webp" alt="Juiz Justino Prado">
+  <h1 style="font-size:32px">O Jurisplay chega em breve</h1>
+  <p class="lead">O app ainda está a caminho da App Store e do Google Play. Deixe seu e-mail e avisamos no lançamento.</p>
+  <a class="btn" href="/#lista">Entrar na lista de espera</a>
+</main>
+</body>
+</html>

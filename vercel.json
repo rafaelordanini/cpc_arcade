@@ -13,5 +13,23 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/jogo.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/jogo",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/baixar",
+      "destination": "/baixar.html"
+    }
   ]
 }
