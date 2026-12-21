@@ -83,3 +83,5 @@ body::after{display:none}
 .login-field{background:#1F2350!important;color:var(--white)!important;border:2px solid #4A5199!important}
 .login-field:focus{border-color:var(--yellow)!important;outline:none}
 #teste-visitante{display:block;margin:14px auto 0;background:none;border:none;color:var(--yellow);font:inherit;font-weight:800;font-size:14px;text-decoration:underline;cursor:pointer}
+.hud{background:var(--panel)!important;border:none!important;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.filter-btn,.filter-label,.filter-count{font-family:var(--ui)!important;font-weight:800}

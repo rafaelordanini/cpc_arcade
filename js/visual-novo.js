@@ -4,7 +4,7 @@
   const HUMOR = { neutral: 'neutro', happy: 'feliz', angry: 'bravo', worried: 'preocupado', surprised: 'surpreso' };
   const MULHERES = ['cliente_19', 'cliente_24', 'cliente_42', 'cliente_53', 'cliente_76'];
   const HOMENS = ['cliente_21', 'cliente_28', 'cliente_35', 'cliente_58', 'cliente_70'];
-  const INSTITUICAO = /^(empresa|confer|confedera|partido|sindicato|presidente|munic|uni[aã]o|estado|associa|minist|banco|governador|procurador|nome)/i;
+  const INSTITUICAO = /^(fazenda|empresa|confer|confedera|partido|sindicato|presidente|munic|uni[aã]o|estado|associa|minist|banco|governador|procurador|nome)/i;
 
   function hash(t) { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
   function casoAtual() { try { return currentCase; } catch (e) { return null; } }
