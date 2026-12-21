@@ -547,6 +547,7 @@ body{animation:flicker 10s infinite}
 </div>
 
 <script src="js/casos.js"></script>
+<script src="js/acesso.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════
    PALETA GLOBAL
@@ -826,6 +827,7 @@ if (Array.isArray(data.areas)) {
   console.error('[TRIBUNAL] manifest.json com estrutura desconhecida', data);
 }
 
+JurisAcesso.definirIndice(manifestAreas);
 filteredCases = [...manifest];
 applyAreaFilter();  
     updateManifestInfo();
@@ -849,7 +851,23 @@ function updateManifestInfo() {
   document.getElementById('manifest-info').innerHTML =
     `<span style="color:var(--cyan)">${total}</span> casos disponíveis
      &nbsp;·&nbsp; <span style="color:var(--green)">${played}</span> jogados
-     &nbsp;·&nbsp; <span style="color:var(--yellow)">${Math.max(0,total-played)}</span> restantes`;
+     &nbsp;·&nbsp; <span style="color:var(--yellow)">${Math.max(0,total-played)}</span> restantes`
+    + (JurisAcesso.temCompleto() ? '' :
+      `<br><span style="color:var(--yellow)">${manifest.filter(JurisAcesso.liberado).length} grátis</span>
+       <br><button class="btn-start" style="margin-top:8px" onclick="liberarTudo()">🔓 LIBERAR TODOS OS CASOS</button>
+       <br><a href="#" onclick="restaurarCompra();return false" style="color:var(--muted);font-size:16px">Já comprei: restaurar compra</a>`);
+}
+
+async function liberarTudo() {
+  if (!JurisAcesso.lojaPronta()) {
+    document.getElementById('manifest-info').insertAdjacentHTML('beforeend',
+      '<br><span style="color:var(--muted)">A compra abre quando o app estiver nas lojas.</span>');
+    return;
+  }
+  if (await JurisAcesso.comprar('completo')) { applyAreaFilter(); updateManifestInfo(); }
+}
+async function restaurarCompra() {
+  if (await JurisAcesso.restaurar()) { applyAreaFilter(); updateManifestInfo(); }
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -857,7 +875,7 @@ function updateManifestInfo() {
 ═══════════════════════════════════════════════════════ */
 function pickRandom(excludeFile = null) {
   // Usa filteredCases se houver filtro ativo, senão usa manifest completo
-  const base = filteredCases.length > 0 ? filteredCases : manifest.flatMap(a => a.casos ?? [a]);;
+  const base = filteredCases.length > 0 ? filteredCases : manifest.flatMap(a => a.casos ?? [a]).filter(JurisAcesso.liberado);
 
   let pool = base.filter(f => !sessionPlayed.has(f));
   if (pool.length === 0) {
@@ -1466,6 +1484,8 @@ function applyAreaFilter() {
     );
   }
 
+  // No app, sem a compra do jogo completo, só os casos grátis entram no sorteio.
+  filteredCases = filteredCases.filter(JurisAcesso.liberado);
   updateFilterCount();
 }
 
