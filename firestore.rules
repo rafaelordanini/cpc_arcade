@@ -20,6 +20,17 @@ service cloud.firestore {
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hiScore', 'jogados', 'atualizadoEm']);
     }
 
+    // Lista de espera do lançamento: o site só pode gravar o próprio e-mail.
+    // Ninguém lê a lista pelo site; ela é vista só no console do Firebase.
+    match /listaEspera/{email} {
+      allow create, update: if request.resource.data.keys().hasOnly(['email', 'criadoEm', 'origem'])
+                            && request.resource.data.email == email
+                            && email.size() <= 200
+                            && email.matches('^[^@\\s]+@[^@\\s]+[.][^@\\s]+$')
+                            && request.resource.data.criadoEm == request.time
+                            && request.resource.data.origem in ['site', 'app'];
+    }
+
     // Todo o resto fica fechado.
     match /{document=**} {
       allow read, write: if false;
