@@ -14,3 +14,7 @@ export const firebaseConfig = {
 // Endereço do servidor que envia os e-mails com a arte do Jurisplay (pasta emails/).
 // Vazio: o jogo usa os e-mails simples do próprio Firebase.
 export const emailApi = "https://jurisplay-emails.rafaelordanini.workers.dev";
+
+// Login com Apple no SITE. No app ele sempre aparece. No site, deixe false até
+// configurar o "Services ID" da Apple no Firebase (ver app/LEIAME.md).
+export const appleLigado = false;

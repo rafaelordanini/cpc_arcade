@@ -1,7 +1,7 @@
 // Conta do jogador: login por e-mail e senha (Firebase Authentication)
 // e progresso sincronizado entre site e app (Firestore).
 // Se js/firebase-config.js estiver vazio, nada disso liga e o jogo funciona como antes.
-import { firebaseConfig, emailApi } from './firebase-config.js';
+import { firebaseConfig, emailApi, appleLigado } from './firebase-config.js';
 
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.1';
 const CHAVE_LOCAL = 'jp_progresso';
@@ -57,11 +57,12 @@ const ERROS = {
   'auth/user-not-found': 'E-mail ou senha incorretos.',
   'auth/too-many-requests': 'Muitas tentativas. Espere alguns minutos e tente de novo.',
   'auth/network-request-failed': 'Sem conexão. Verifique a internet e tente de novo.',
-  'auth/popup-closed-by-user': 'A janela do Google foi fechada antes de terminar.',
-  'auth/cancelled-popup-request': 'A janela do Google foi fechada antes de terminar.',
+  'auth/popup-closed-by-user': 'A janela de login foi fechada antes de terminar.',
+  'auth/cancelled-popup-request': 'A janela de login foi fechada antes de terminar.',
   'auth/account-exists-with-different-credential': 'Esse e-mail já tem conta com senha. Entre com e-mail e senha.',
   'auth/unauthorized-domain': 'O login com Google ainda não está liberado neste endereço.',
-  'auth/operation-not-allowed': 'O login com Google ainda não está ligado.',
+  'auth/operation-not-allowed': 'Esse tipo de login ainda não está ligado.',
+  'auth/account-exists-with-different-credential': 'Esse e-mail já tem conta com outra forma de entrar. Entre do jeito que usou da primeira vez.',
 };
 const mensagemDeErro = (e) => ERROS[e && e.code] || 'Não deu certo. Tente de novo em instantes.';
 
@@ -103,7 +104,7 @@ async function iniciar() {
     sendPasswordResetEmail, sendEmailVerification, signOut, deleteUser,
     EmailAuthProvider, reauthenticateWithCredential,
     GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    reauthenticateWithPopup,
+    reauthenticateWithPopup, OAuthProvider, signInWithCredential,
   } = authMod;
   const { getFirestore, doc, getDoc, setDoc, deleteDoc, serverTimestamp } = fsMod;
 
@@ -112,6 +113,47 @@ async function iniciar() {
   auth.useDeviceLanguage();
   const google = new GoogleAuthProvider();
   google.setCustomParameters({ prompt: 'select_account' });
+  const apple = new OAuthProvider('apple.com');
+  apple.addScope('email');
+  apple.addScope('name');
+  apple.setCustomParameters({ locale: 'pt_BR' });
+
+  // No app (iPhone e Android), Google e Apple abrem pela tela nativa do aparelho,
+  // com o plugin @capacitor-firebase/authentication. No site, pela janela do navegador.
+  const nativo = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  const pluginLogin = nativo && window.Capacitor.Plugins ? window.Capacitor.Plugins.FirebaseAuthentication : null;
+
+  async function credencialNativa(provedor) {
+    if (provedor === 'google') {
+      const r = await pluginLogin.signInWithGoogle();
+      return { cred: GoogleAuthProvider.credential(r.credential && r.credential.idToken, r.credential && r.credential.accessToken) };
+    }
+    const r = await pluginLogin.signInWithApple();
+    const c = r.credential || {};
+    return { cred: apple.credential({ idToken: c.idToken, rawNonce: c.nonce }), codigoApple: c.authorizationCode };
+  }
+
+  async function entrarCom(provedor) {
+    if (pluginLogin) {
+      const { cred } = await credencialNativa(provedor);
+      await signInWithCredential(auth, cred);
+      return;
+    }
+    const p = provedor === 'google' ? google : apple;
+    try {
+      await signInWithPopup(auth, p);
+    } catch (e) {
+      // Navegadores que bloqueiam janelas: vai e volta pela mesma aba.
+      if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) {
+        await signInWithRedirect(auth, p);
+      } else { throw e; }
+    }
+  }
+
+  // O botão da Apple só aparece onde o login com Apple está configurado:
+  // sempre no app, e no site quando appleLigado for true em firebase-config.js.
+  const botaoApple = document.getElementById('btn-apple');
+  if (botaoApple) botaoApple.style.display = (nativo || appleLigado) ? '' : 'none';
   // Se o login com Google voltou por redirecionamento, mostra um erro, se houver.
   getRedirectResult(auth).catch((e) => aviso(mensagemDeErro(e)));
   const db = getFirestore(app);
@@ -285,16 +327,8 @@ async function iniciar() {
       } catch (e) { aviso(mensagemDeErro(e), 'erro', 'verif-msg'); }
     }),
 
-    entrarComGoogle: () => acao(async () => {
-      try {
-        await signInWithPopup(auth, google);
-      } catch (e) {
-        // Navegadores que bloqueiam janelas: vai e volta pela mesma aba.
-        if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) {
-          await signInWithRedirect(auth, google);
-        } else { throw e; }
-      }
-    }),
+    entrarComGoogle: () => acao(() => entrarCom('google')),
+    entrarComApple: () => acao(() => entrarCom('apple')),
 
     esqueciSenha: () => acao(async () => {
       const { email } = credenciais();
@@ -322,9 +356,18 @@ async function iniciar() {
         await deleteUser(usuario);
       } catch (e) {
         const comGoogle = usuario.providerData.some((p) => p.providerId === 'google.com');
-        if (e && e.code === 'auth/requires-recent-login' && comGoogle) {
+        const comApple = usuario.providerData.some((p) => p.providerId === 'apple.com');
+        if (e && e.code === 'auth/requires-recent-login' && (comGoogle || comApple)) {
           try {
-            await reauthenticateWithPopup(usuario, google);
+            const provedor = comApple ? 'apple' : 'google';
+            if (pluginLogin) {
+              const { cred, codigoApple } = await credencialNativa(provedor);
+              await reauthenticateWithCredential(usuario, cred);
+              // A Apple pede que o acesso seja revogado quando a conta é excluída.
+              if (codigoApple && authMod.revokeAccessToken) await authMod.revokeAccessToken(auth, codigoApple).catch(() => {});
+            } else {
+              await reauthenticateWithPopup(usuario, provedor === 'apple' ? apple : google);
+            }
             await deleteDoc(refDoUsuario());
             await deleteUser(usuario);
           } catch (e2) { window.alert(mensagemDeErro(e2)); return; }
