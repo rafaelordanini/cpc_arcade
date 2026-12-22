@@ -58,6 +58,12 @@
       document.documentElement.dataset.tema = novo;
       try { localStorage.setItem('jp:tema', novo); } catch (e) { /* segue */ }
       this.desenhar();
+      this.corDaBarra();
+    },
+    // No app instalado, a barra do topo acompanha o modo dia ou noite.
+    corDaBarra() {
+      const m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.content = this.atual() === 'grafite' ? '#12151C' : '#1C2541';
     },
     desenhar() {
       const noite = this.atual() === 'grafite';
@@ -68,6 +74,7 @@
     },
   };
   window.JurisTema.desenhar();
+  window.JurisTema.corDaBarra();
 
   // ── Faixa de áreas: arrastar para o lado (dedo ou mouse) ──
   function faixaDeAreas() {

@@ -2,8 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gamificando o Direito Brasileiro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1C2541">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jurisplay">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Jurisplay</title>
 <meta property="og:type"        content="website">
 <meta property="og:url"         content="https://cpc-arcade.vercel.app">
 <meta property="og:title"       content="GAMIFICANDO O DIREITO">
@@ -16,10 +22,10 @@
 <meta property="twitter:image"  content="https://cpc-arcade.vercel.app/image.png">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
   <!-- Favicon padrão -->
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icones/favicon-32.png">
 
 <!-- Para dispositivos Apple -->
-<link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/icones/apple-180.png">
 
 <!-- Compatibilidade geral -->
 <link rel="shortcut icon" href="/favicon.png">
@@ -1485,6 +1491,12 @@ function updateFilterCount() {
 </script>
 <script type="module" src="js/conta.js"></script>
 <script src="js/visual-novo.js"></script>
+<script>
+  // Jogo instalável: guarda o jogo no aparelho para abrir sem internet.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch((e) => console.warn('[APP]', e)));
+  }
+</script>
 <script defer src="/_vercel/insights/script.js"></script>
 
 <style>

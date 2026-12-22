@@ -171,3 +171,12 @@ b,strong{font-weight:800}
   border-radius:99px;padding:6px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
 .jp-login-topo{display:flex;justify-content:flex-end;margin-bottom:4px}
 @media (max-width:380px){.jp-tema span{display:none}}
+
+/* app instalado: respeita o entalhe e a barra de início do iPhone */
+body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+#teste-faixa{top:env(safe-area-inset-top)}
+@media (display-mode: standalone){
+  body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+  input,textarea{-webkit-user-select:text;user-select:text}
+}
